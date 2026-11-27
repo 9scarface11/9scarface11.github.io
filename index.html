@@ -2,197 +2,222 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0f0709">
-  <meta name="description" content="Mehul Rathore — Robotics, computer vision and machine learning engineering portfolio.">
-  <title>Mehul Rathore — Robotics &amp; ML Engineer</title>
 
-  <!-- UI and icon libraries -->
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://cdn.jsdelivr.net/npm/lucide@0.456.0/dist/umd/lucide.min.js"></script>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+  <title>Mehul Rathore | Robotics & AI Engineer</title>
+
+  <!-- Libraries -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
   <style>
     :root {
       --bg: #0f0709;
       --surface: #1a0c10;
-      --surface-2: #10080b;
+      --surface2: #10080b;
       --border: #3d1822;
       --border-soft: #2a1117;
       --text: #fdf2f4;
-      --text-dim: #d4a5b0;
-      --cyan: #ff2e63;
-      --blue: #ff6b8b;
-      --emerald: #10b981;
-      --amber: #f59e0b;
+      --dim: #d4a5b0;
+      --pink: #ff2e63;
+      --pink2: #ff6b8b;
+      --green: #10b981;
     }
 
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 80px;
+    }
 
     body {
       margin: 0;
       background: var(--bg);
       color: var(--text);
-      font-family: 'Inter', system-ui, sans-serif;
-      padding-top: env(safe-area-inset-top, 0px);
-      padding-bottom: env(safe-area-inset-bottom, 0px);
+      font-family: 'Inter', sans-serif;
       overflow-x: hidden;
     }
 
-    a { color: inherit; text-decoration: none; }
-    button { font: inherit; }
-    .mono { font-family: 'JetBrains Mono', monospace; }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
     .glass {
-      background: rgba(18, 8, 12, .82);
+      background: rgba(18, 8, 12, .88);
       backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
     }
 
     .bg-grid {
       background-image:
-        linear-gradient(rgba(61,24,34,.48) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(61,24,34,.48) 1px, transparent 1px);
-      background-size: 52px 52px;
-      mask-image: radial-gradient(ellipse 80% 55% at 50% 0%, #000 40%, transparent 90%);
+        linear-gradient(rgba(61,24,34,.4) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(61,24,34,.4) 1px, transparent 1px);
+      background-size: 50px 50px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 90%);
+    }
+
+    .grad-text {
+      background: linear-gradient(120deg, var(--pink), var(--pink2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      color: transparent;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      transition: border-color .25s ease, transform .25s ease, box-shadow .25s ease;
+      transition: .25s ease;
     }
 
     .card:hover {
-      border-color: rgba(255,46,99,.55);
+      border-color: var(--pink);
       transform: translateY(-3px);
-      box-shadow: 0 20px 40px -20px rgba(255,46,99,.25);
+      box-shadow: 0 15px 35px -20px rgba(255,46,99,.4);
     }
 
     .tag {
+      display: inline-block;
+      border: 1px solid var(--border);
+      padding: 4px 8px;
+      border-radius: 4px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: .68rem;
-      border: 1px solid var(--border);
-      color: var(--text-dim);
-      padding: .2rem .5rem;
-      border-radius: 4px;
-      display: inline-block;
+      color: var(--dim);
+      font-size: 10px;
     }
 
-    .filter-btn, .skill-btn, .media-tab {
-      border: 1px solid var(--border);
-      color: var(--text-dim);
-      transition: all .2s ease;
-      cursor: pointer;
+    .section-label {
+      color: var(--pink);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
     }
 
-    .filter-btn.active, .skill-btn.active, .media-tab.active {
-      background: linear-gradient(135deg, var(--cyan), var(--blue));
-      color: #fff;
+    .filter-btn,
+    .skill-btn {
+      border: 1px solid var(--border);
+      color: var(--dim);
+      transition: .2s ease;
+    }
+
+    .filter-btn.active,
+    .skill-btn.active {
+      background: linear-gradient(135deg, var(--pink), var(--pink2));
+      color: white;
       border-color: transparent;
-      font-weight: 600;
     }
 
-    .filter-btn:not(.active):hover,
-    .skill-btn:not(.active):hover,
-    .media-tab:not(.active):hover {
-      border-color: var(--cyan);
-      color: var(--text);
+    .filter-btn:hover,
+    .skill-btn:hover {
+      border-color: var(--pink);
+      color: white;
     }
 
-    .grad-text {
-      background: linear-gradient(120deg, var(--cyan), var(--blue));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      color: transparent;
-      display: inline-block;
+    .proj-hidden {
+      display: none !important;
     }
 
-    .stage { border-left: 2px solid var(--border); }
-    .stage:last-child { border-left-color: transparent; }
-    .stage-dot { background: var(--surface); border: 2px solid var(--cyan); }
-    .modal-backdrop { background: rgba(5, 3, 5, .88); backdrop-filter: blur(7px); }
-
-    .scrollbar-thin::-webkit-scrollbar { width: 7px; }
-    .scrollbar-thin::-webkit-scrollbar-thumb {
-      background: #51202d;
-      border-radius: 4px;
-    }
-
-    .proj-hidden { display: none !important; }
-
-    input, textarea {
-      background: #10080b;
+    input,
+    textarea {
+      background: var(--surface2);
       border: 1px solid var(--border);
-      color: var(--text);
+      color: white;
     }
 
-    input:focus, textarea:focus {
+    input:focus,
+    textarea:focus {
       outline: none;
-      border-color: var(--cyan);
-      box-shadow: 0 0 0 3px rgba(255,46,99,.15);
+      border-color: var(--pink);
+      box-shadow: 0 0 0 3px rgba(255,46,99,.12);
     }
 
-    ::selection { background: rgba(255,46,99,.35); }
+    /* --------------------------------
+       PHOTO + VIDEO CAROUSEL
+    -------------------------------- */
 
-    /* PHOTO CAROUSEL */
     .carousel-viewport {
-      position: relative;
       width: 100%;
       overflow: hidden;
-      background: #10080b;
+      position: relative;
       border: 1px solid var(--border);
       border-radius: 16px;
+      background: #10080b;
       touch-action: pan-y;
-      outline: none;
     }
 
     .carousel-track {
       display: flex;
-      transform: translateX(0);
       transition: transform .65s cubic-bezier(.22,.61,.36,1);
       will-change: transform;
     }
 
     .carousel-slide {
-      position: relative;
       flex: 0 0 100%;
       min-width: 0;
-      height: 440px;
+      height: 470px;
+      position: relative;
       overflow: hidden;
-      background: radial-gradient(circle at 50% 20%, #48202c, #13090d 70%);
-      cursor: zoom-in;
+      background: #10080b;
     }
 
-    .carousel-slide img {
+    .carousel-slide > img,
+    .carousel-slide > video {
       width: 100%;
       height: 100%;
-      display: block;
       object-fit: cover;
-      transition: transform .8s ease;
+      display: block;
+      background: #10080b;
     }
 
-    .carousel-slide:hover img { transform: scale(1.035); }
+    .carousel-slide > img {
+      cursor: zoom-in;
+      transition: transform .6s ease;
+    }
+
+    .carousel-slide > img:hover {
+      transform: scale(1.035);
+    }
+
+    .carousel-slide > video {
+      cursor: auto;
+    }
 
     .slide-fallback {
       position: absolute;
       inset: 0;
       display: flex;
-      align-items: center;
       justify-content: center;
-      color: rgba(255,255,255,.55);
-      font: 12px 'JetBrains Mono', monospace;
+      align-items: center;
       background: repeating-linear-gradient(
         135deg,
         #1a0c10,
         #1a0c10 18px,
-        #210f15 18px,
-        #210f15 36px
+        #240f16 18px,
+        #240f16 36px
       );
+      color: var(--dim);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      padding: 20px;
+      text-align: center;
     }
 
     .slide-overlay {
@@ -201,26 +226,40 @@
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
-      padding: 2rem;
+      padding: 32px;
+      pointer-events: none;
       background: linear-gradient(
         to top,
-        rgba(15,7,9,.96) 0%,
-        rgba(15,7,9,.60) 34%,
-        transparent 76%
+        rgba(15,7,9,.97) 0%,
+        rgba(15,7,9,.55) 40%,
+        transparent 75%
       );
-      pointer-events: none;
     }
 
     .slide-overlay h3 {
-      font-size: 1.65rem;
+      font-size: 25px;
       font-weight: 700;
-      margin-top: .75rem;
+      margin-top: 12px;
     }
 
     .slide-overlay p {
-      font-size: .85rem;
-      color: var(--text-dim);
-      margin-top: .4rem;
+      font-size: 13px;
+      color: var(--dim);
+      margin-top: 6px;
+    }
+
+    .media-type {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: fit-content;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      padding: 6px 9px;
+      border: 1px solid rgba(255,255,255,.2);
+      background: rgba(15,7,9,.65);
+      border-radius: 5px;
+      color: white;
     }
 
     .carousel-arrow {
@@ -228,28 +267,31 @@
       top: 50%;
       transform: translateY(-50%);
       z-index: 5;
-      width: 44px;
       height: 44px;
+      width: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,.25);
+      background: rgba(15,7,9,.8);
+      color: white;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: white;
-      border: 1px solid rgba(255,255,255,.2);
-      border-radius: 50%;
-      background: rgba(15,7,9,.78);
-      backdrop-filter: blur(8px);
       cursor: pointer;
       transition: .2s ease;
     }
 
     .carousel-arrow:hover {
-      background: var(--cyan);
-      border-color: var(--cyan);
-      transform: translateY(-50%) scale(1.08);
+      background: var(--pink);
+      border-color: var(--pink);
     }
 
-    .carousel-prev { left: 16px; }
-    .carousel-next { right: 16px; }
+    .carousel-prev {
+      left: 15px;
+    }
+
+    .carousel-next {
+      right: 15px;
+    }
 
     .gallery-control {
       display: inline-flex;
@@ -257,67 +299,89 @@
       gap: 8px;
       padding: 9px 13px;
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 7px;
+      color: var(--dim);
+      font-family: 'JetBrains Mono', monospace;
       font-size: 11px;
-      color: var(--text-dim);
       cursor: pointer;
-      transition: .2s;
     }
 
     .gallery-control:hover {
-      color: var(--text);
-      border-color: var(--cyan);
+      border-color: var(--pink);
+      color: white;
     }
 
     .carousel-dot {
       width: 8px;
       height: 8px;
       border: 0;
-      border-radius: 99px;
+      border-radius: 20px;
       background: var(--border);
-      cursor: pointer;
       padding: 0;
-      transition: all .3s ease;
+      cursor: pointer;
+      transition: .3s ease;
     }
 
     .carousel-dot.active {
-      width: 24px;
-      background: var(--cyan);
+      width: 25px;
+      background: var(--pink);
+    }
+
+    /* MODALS */
+
+    .modal-backdrop {
+      background: rgba(5,3,5,.9);
+      backdrop-filter: blur(8px);
+    }
+
+    .modal-content {
+      max-height: 88vh;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: #51202d transparent;
     }
 
     .lightbox-image {
-      max-height: 78vh;
       max-width: 100%;
+      max-height: 80vh;
       object-fit: contain;
     }
 
-    .toast {
-      transform: translate(-50%, 150%);
-      opacity: 0;
-      pointer-events: none;
-      transition: transform .35s cubic-bezier(.2,.9,.3,1), opacity .35s ease;
+    @media(max-width: 768px) {
+      .carousel-slide {
+        height: 310px;
+      }
+
+      .slide-overlay {
+        padding: 18px;
+      }
+
+      .slide-overlay h3 {
+        font-size: 19px;
+      }
+
+      .carousel-arrow {
+        height: 36px;
+        width: 36px;
+      }
+
+      .carousel-prev {
+        left: 8px;
+      }
+
+      .carousel-next {
+        right: 8px;
+      }
     }
 
-    .toast.show {
-      transform: translate(-50%, 0);
-      opacity: 1;
-      pointer-events: auto;
-    }
+    @media(prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
 
-    @media (max-width: 768px) {
-      .bg-grid { background-size: 34px 34px; }
-      .carousel-slide { height: 310px; }
-      .slide-overlay { padding: 1.25rem; }
-      .slide-overlay h3 { font-size: 1.25rem; }
-      .carousel-arrow { width: 36px; height: 36px; }
-      .carousel-prev { left: 10px; }
-      .carousel-next { right: 10px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after {
-        animation-duration: .01ms !important;
+      *,
+      *::before,
+      *::after {
         transition-duration: .01ms !important;
       }
     }
@@ -326,1333 +390,1868 @@
 
 <body class="antialiased">
 
-  <!-- NAVBAR -->
-  <nav class="fixed top-0 inset-x-0 z-50 glass border-b border-[var(--border-soft)]"
-       style="padding-top:env(safe-area-inset-top,0px)">
+  <!-- =========================
+       NAVBAR
+  ========================== -->
+
+  <nav class="fixed top-0 inset-x-0 z-50 glass border-b border-[var(--border-soft)]">
     <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
+
       <a href="#top" class="flex items-center gap-2 font-bold text-lg">
-        <span class="w-8 h-8 rounded-md flex items-center justify-center text-sm font-semibold"
-              style="background:linear-gradient(135deg,var(--cyan),var(--blue));color:#fff">MR</span>
-        <span>Mehul</span>
+        <span class="w-8 h-8 rounded-md flex items-center justify-center text-sm"
+              style="background:linear-gradient(135deg,var(--pink),var(--pink2))">
+          MR
+        </span>
+        Mehul
       </a>
 
-      <div class="hidden md:flex items-center gap-7 text-sm text-[var(--text-dim)]">
-        <a href="#about" class="hover:text-white transition">About</a>
-        <a href="#projects" class="hover:text-white transition">Projects</a>
-        <a href="#gallery" class="hover:text-white transition">Gallery</a>
-        <a href="#architecture" class="hover:text-white transition">Technical Stack</a>
-        <a href="#contact" class="hover:text-white transition">Contact</a>
+      <div class="hidden md:flex items-center gap-7 text-sm text-[var(--dim)]">
+        <a href="#about" class="hover:text-white">About</a>
+        <a href="#gallery" class="hover:text-white">Gallery</a>
+        <a href="#projects" class="hover:text-white">Projects</a>
+        <a href="#skills" class="hover:text-white">Skills</a>
+        <a href="#contact" class="hover:text-white">Contact</a>
       </div>
 
-      <div class="flex items-center gap-3">
-        <span class="hidden sm:flex items-center gap-1.5 text-xs mono px-3 py-1.5 rounded-full border"
-              style="border-color:rgba(16,185,129,.4);color:var(--emerald);background:rgba(16,185,129,.08)">
-          <span class="w-1.5 h-1.5 rounded-full" style="background:var(--emerald)"></span>
-          Available for roles
-        </span>
-
-        <button id="menuBtn" class="md:hidden p-1 text-[var(--text-dim)] hover:text-white"
-                aria-label="Open menu">
-          <i data-lucide="menu" class="w-5 h-5"></i>
-        </button>
-      </div>
+      <button id="menuBtn" class="md:hidden" aria-label="Open navigation">
+        <i data-lucide="menu"></i>
+      </button>
     </div>
 
     <div id="mobileMenu"
-         class="hidden md:hidden flex flex-col gap-4 px-5 pb-5 text-sm text-[var(--text-dim)] border-t border-[var(--border-soft)]">
-      <a href="#about" class="pt-4">About</a>
-      <a href="#projects">Projects</a>
+         class="hidden md:hidden flex flex-col gap-4 px-5 pb-5 text-sm text-[var(--dim)]">
+      <a href="#about">About</a>
       <a href="#gallery">Gallery</a>
-      <a href="#architecture">Technical Stack</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
     </div>
   </nav>
 
-  <!-- HERO -->
-  <header id="top" class="relative pt-32 pb-16 px-5 border-b border-[var(--border-soft)] overflow-hidden">
-    <div class="absolute inset-0 bg-grid pointer-events-none z-0"></div>
 
-    <div class="max-w-5xl mx-auto relative z-10 mt-8">
-      <p class="mono text-xs text-[var(--cyan)] mb-4">01 // Background &amp; Philosophy</p>
+  <!-- =========================
+       HERO
+  ========================== -->
 
-      <h1 class="text-4xl md:text-6xl font-bold leading-tight max-w-4xl">
-        Robotics &amp; AI Engineer —<br class="hidden md:block">
-        <span class="grad-text text-3xl md:text-5xl">Perception, Decision and Action</span>
+  <header id="top" class="relative pt-36 pb-20 px-5 overflow-hidden border-b border-[var(--border-soft)]">
+
+    <div class="absolute inset-0 bg-grid pointer-events-none"></div>
+
+    <div class="max-w-5xl mx-auto relative z-10">
+
+      <p class="section-label">01 // BACKGROUND & PHILOSOPHY</p>
+
+      <h1 class="text-4xl md:text-6xl font-bold leading-tight">
+        Robotics & AI Engineer —
+        <br>
+        <span class="grad-text text-3xl md:text-5xl">
+          Perception, Decision and Action
+        </span>
       </h1>
 
-      <p class="mt-6 text-[var(--text-dim)] text-lg max-w-2xl leading-relaxed">
-        A robotics engineer from IIT Madras, working across perception, embedded systems,
-        machine learning and mechanical design.
+      <p class="mt-6 text-[var(--dim)] text-lg max-w-2xl leading-relaxed">
+        A robotics engineer from IIT Madras, working across perception,
+        embedded systems, machine learning and mechanical design.
       </p>
 
       <div class="flex flex-wrap gap-3 mt-8">
-        <a href="#projects" class="px-5 py-3 rounded-md font-semibold text-sm"
-           style="background:linear-gradient(135deg,var(--cyan),var(--blue));color:#fff">
-          Explore Projects
+
+        <a href="#gallery"
+           class="px-5 py-3 rounded-md font-semibold text-sm"
+           style="background:linear-gradient(135deg,var(--pink),var(--pink2))">
+          Explore Work
         </a>
 
-        <a href="mehul-resume.pdf" target="_blank" rel="noopener"
-           class="px-5 py-3 rounded-md font-semibold text-sm border border-[var(--border)] hover:border-[var(--cyan)] transition">
+        <a href="mehul-resume.pdf"
+           target="_blank"
+           class="px-5 py-3 rounded-md font-semibold text-sm border border-[var(--border)] hover:border-[var(--pink)]">
           View Resume
         </a>
 
-        <button type="button" onclick="openModal('aboutMe')"
-                class="px-5 py-3 rounded-md font-semibold text-sm border border-[var(--border)] hover:border-[var(--cyan)] transition">
-          About Me
-        </button>
       </div>
 
       <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-12">
+
         <div class="card rounded-lg p-4">
-          <i data-lucide="bot" class="w-5 h-5 text-[var(--cyan)] mb-2"></i>
-          <p class="text-sm font-semibold">C++ Kinematics &amp; Jacobians</p>
+          <i data-lucide="bot" class="w-5 h-5 text-[var(--pink)] mb-3"></i>
+          <p class="text-sm font-semibold">Robotics & Motion</p>
         </div>
+
         <div class="card rounded-lg p-4">
-          <i data-lucide="brain-circuit" class="w-5 h-5 text-[var(--cyan)] mb-2"></i>
-          <p class="text-sm font-semibold">Deep Learning &amp; Vision</p>
+          <i data-lucide="brain-circuit" class="w-5 h-5 text-[var(--pink)] mb-3"></i>
+          <p class="text-sm font-semibold">Deep Learning</p>
         </div>
+
         <div class="card rounded-lg p-4">
-          <i data-lucide="cpu" class="w-5 h-5 text-[var(--cyan)] mb-2"></i>
-          <p class="text-sm font-semibold">Embedded Firmware</p>
+          <i data-lucide="cpu" class="w-5 h-5 text-[var(--pink)] mb-3"></i>
+          <p class="text-sm font-semibold">Embedded Systems</p>
         </div>
+
         <div class="card rounded-lg p-4">
-          <i data-lucide="move-3d" class="w-5 h-5 text-[var(--cyan)] mb-2"></i>
-          <p class="text-sm font-semibold">Mechanisms &amp; CAD</p>
+          <i data-lucide="move-3d" class="w-5 h-5 text-[var(--pink)] mb-3"></i>
+          <p class="text-sm font-semibold">Mechanical Design</p>
         </div>
+
       </div>
     </div>
   </header>
 
-  <!-- ABOUT -->
-  <section id="about" class="max-w-6xl mx-auto px-5 py-16 border-b border-[var(--border-soft)]">
-    <div class="flex flex-col md:flex-row gap-12">
-      <div class="md:w-5/12">
-        <p class="mono text-xs text-[var(--cyan)] mb-2">02 // An Engineer</p>
-        <h2 class="text-3xl font-bold tracking-tight">Engineering Across the Entire Stack</h2>
 
-        <p class="text-sm text-[var(--text-dim)] mt-4 leading-relaxed">
-          Modern robotics requires more than isolated software algorithms or mechanical design.
-          My work sits at the intersection of hardware design, deterministic control and data-driven perception.
+  <!-- =========================
+       ABOUT
+  ========================== -->
+
+  <section id="about" class="max-w-6xl mx-auto px-5 py-16 border-b border-[var(--border-soft)]">
+
+    <p class="section-label">02 // ABOUT ME</p>
+
+    <div class="grid md:grid-cols-2 gap-10">
+
+      <div>
+        <h2 class="text-3xl font-bold">
+          Engineering Across the Entire Stack
+        </h2>
+
+        <p class="text-sm text-[var(--dim)] mt-5 leading-relaxed">
+          Modern robotics requires more than isolated software algorithms
+          or mechanical design. My work sits at the intersection of hardware
+          design, control systems and data-driven perception.
         </p>
 
-        <div class="mt-6 flex flex-col gap-4">
-          <div class="flex items-start gap-3">
-            <div class="w-6 h-6 rounded flex items-center justify-center shrink-0 mt-0.5"
-                 style="background:rgba(255,46,99,.15);color:var(--cyan)">
-              <i data-lucide="check" class="w-3.5 h-3.5"></i>
-            </div>
-            <p class="text-xs text-[var(--text-dim)]">
-              <strong class="text-[var(--text)]">End-to-End Execution:</strong>
-              From CAD prototypes and embedded C++ drivers to mathematical control and deep-learning models.
-            </p>
-          </div>
-
-          <div class="flex items-start gap-3">
-            <div class="w-6 h-6 rounded flex items-center justify-center shrink-0 mt-0.5"
-                 style="background:rgba(255,46,99,.15);color:var(--cyan)">
-              <i data-lucide="check" class="w-3.5 h-3.5"></i>
-            </div>
-            <p class="text-xs text-[var(--text-dim)]">
-              <strong class="text-[var(--text)]">Mathematical Control:</strong>
-              Computing Jacobians and solving inverse-kinematics problems in C++.
-            </p>
-          </div>
-
-          <div class="flex items-start gap-3">
-            <div class="w-6 h-6 rounded flex items-center justify-center shrink-0 mt-0.5"
-                 style="background:rgba(255,46,99,.15);color:var(--cyan)">
-              <i data-lucide="check" class="w-3.5 h-3.5"></i>
-            </div>
-            <p class="text-xs text-[var(--text-dim)]">
-              <strong class="text-[var(--text)]">Data-Driven Prognostics:</strong>
-              Time-series deep learning for predictive maintenance and defect classification.
-            </p>
-          </div>
-        </div>
+        <p class="text-sm text-[var(--dim)] mt-4 leading-relaxed">
+          I enjoy building systems from the ground up — designing mechanisms,
+          integrating sensors, developing firmware, training ML models and
+          connecting them into a complete robotic workflow.
+        </p>
       </div>
 
-      <div class="md:w-7/12 grid sm:grid-cols-2 gap-4">
+      <div class="grid sm:grid-cols-2 gap-4">
+
         <div class="card rounded-xl p-5">
-          <i data-lucide="binary" class="w-6 h-6 text-[var(--cyan)] mb-3"></i>
-          <h3 class="text-base font-bold">Robotics &amp; Manipulation</h3>
-          <p class="text-xs text-[var(--text-dim)] mt-2 leading-relaxed">
-            C++ implementations for manipulator kinematics, Jacobian matrices and inverse kinematics.
+          <i data-lucide="binary" class="text-[var(--pink)] mb-3"></i>
+          <h3 class="font-bold">Robotics & Manipulation</h3>
+          <p class="text-xs text-[var(--dim)] mt-2">
+            Forward and inverse kinematics, Jacobians and motion modelling.
           </p>
-          <div class="mt-4 flex flex-wrap gap-1">
-            <span class="tag">C++</span><span class="tag">Jacobians</span>
-            <span class="tag">Kinematics</span><span class="tag">Linear Algebra</span>
-          </div>
         </div>
 
         <div class="card rounded-xl p-5">
-          <i data-lucide="network" class="w-6 h-6 text-[var(--cyan)] mb-3"></i>
-          <h3 class="text-base font-bold">Computer Vision &amp; AI</h3>
-          <p class="text-xs text-[var(--text-dim)] mt-2 leading-relaxed">
-            CNN-based defect detection and recurrent VAE-LSTM architectures for temporal health estimation.
+          <i data-lucide="scan-eye" class="text-[var(--pink)] mb-3"></i>
+          <h3 class="font-bold">Computer Vision</h3>
+          <p class="text-xs text-[var(--dim)] mt-2">
+            CNN-based inspection, classification and image-processing pipelines.
           </p>
-          <div class="mt-4 flex flex-wrap gap-1">
-            <span class="tag">PyTorch / Keras</span><span class="tag">ResNet18</span>
-            <span class="tag">LSTM</span><span class="tag">OpenCV</span>
-          </div>
         </div>
 
         <div class="card rounded-xl p-5">
-          <i data-lucide="circuit-board" class="w-6 h-6 text-[var(--cyan)] mb-3"></i>
-          <h3 class="text-base font-bold">Embedded Perception</h3>
-          <p class="text-xs text-[var(--text-dim)] mt-2 leading-relaxed">
-            Microcontroller firmware for ToF sensors, servo scanning mechanisms and point-cloud generation.
+          <i data-lucide="circuit-board" class="text-[var(--pink)] mb-3"></i>
+          <h3 class="font-bold">Embedded Systems</h3>
+          <p class="text-xs text-[var(--dim)] mt-2">
+            Microcontrollers, firmware, sensors and actuators.
           </p>
-          <div class="mt-4 flex flex-wrap gap-1">
-            <span class="tag">C++</span><span class="tag">Arduino</span>
-            <span class="tag">I2C / UART</span><span class="tag">Calibration</span>
-          </div>
         </div>
 
         <div class="card rounded-xl p-5">
-          <i data-lucide="layers" class="w-6 h-6 text-[var(--cyan)] mb-3"></i>
-          <h3 class="text-base font-bold">Mechanical &amp; Kinematics</h3>
-          <p class="text-xs text-[var(--text-dim)] mt-2 leading-relaxed">
-            CAD design for functional mechanisms, electro-mechanical assemblies and rapid prototyping.
+          <i data-lucide="layers" class="text-[var(--pink)] mb-3"></i>
+          <h3 class="font-bold">Mechanical Design</h3>
+          <p class="text-xs text-[var(--dim)] mt-2">
+            CAD, mechanical assemblies and rapid prototyping.
           </p>
-          <div class="mt-4 flex flex-wrap gap-1">
-            <span class="tag">SolidWorks</span><span class="tag">DFM</span>
-            <span class="tag">3D Printing</span><span class="tag">Prototyping</span>
-          </div>
         </div>
+
       </div>
     </div>
   </section>
 
-  <!-- PROJECTS -->
-  <main id="projects" class="max-w-6xl mx-auto px-5 py-20">
-    <div class="flex items-end justify-between flex-wrap gap-4 mb-8">
-      <div>
-        <p class="mono text-xs text-[var(--cyan)] mb-2">03 // Selected Work</p>
-        <h2 class="text-3xl font-bold">Featured Projects</h2>
+
+  <!-- =========================
+       PHOTO + VIDEO GALLERY
+       THIS IS ABOVE FEATURED PROJECTS
+  ========================== -->
+
+  <section id="gallery" class="max-w-6xl mx-auto px-5 py-20 border-b border-[var(--border-soft)]">
+
+    <div class="mb-8">
+
+      <p class="section-label">03 // VISUAL SHOWCASE</p>
+
+      <h2 class="text-3xl font-bold">
+        Engineering in <span class="grad-text">Frames</span>
+      </h2>
+
+      <p class="text-sm text-[var(--dim)] mt-3 max-w-2xl">
+        A visual walkthrough of my engineering projects — prototypes,
+        robotics experiments, simulations and computer vision systems.
+      </p>
+
+    </div>
+
+    <div class="relative">
+
+      <div id="photoCarousel" class="carousel-viewport">
+
+        <div id="carouselTrack" class="carousel-track">
+          <!-- Slides are generated using JavaScript -->
+        </div>
+
       </div>
 
-      <div class="flex flex-wrap gap-2" id="filterBar">
-        <button type="button" class="filter-btn active px-4 py-2 rounded-full text-xs mono" data-filter="all">All</button>
-        <button type="button" class="filter-btn px-4 py-2 rounded-full text-xs mono" data-filter="robotics">Robotics &amp; Motion</button>
-        <button type="button" class="filter-btn px-4 py-2 rounded-full text-xs mono" data-filter="ai">Deep Learning &amp; AI</button>
-        <button type="button" class="filter-btn px-4 py-2 rounded-full text-xs mono" data-filter="embedded">Embedded &amp; Hardware</button>
-      </div>
+      <button id="carouselPrev"
+              class="carousel-arrow carousel-prev"
+              aria-label="Previous slide">
+        <i data-lucide="chevron-left"></i>
+      </button>
+
+      <button id="carouselNext"
+              class="carousel-arrow carousel-next"
+              aria-label="Next slide">
+        <i data-lucide="chevron-right"></i>
+      </button>
+
     </div>
+
+    <div class="flex items-center justify-between flex-wrap gap-4 mt-5">
+
+      <div class="flex items-center gap-4">
+
+        <button id="carouselPause" class="gallery-control">
+          <i data-lucide="pause" class="w-4 h-4"></i>
+          <span>Pause</span>
+        </button>
+
+        <span id="carouselCounter" class="mono text-xs text-[var(--dim)]">
+          01 / 06
+        </span>
+
+      </div>
+
+      <div id="carouselDots" class="flex items-center gap-2"></div>
+
+    </div>
+
+    <p class="text-xs text-[var(--dim)] mt-4">
+      Use arrows, dots or swipe to navigate. Videos have their own playback
+      controls. Click an image to view it in full size.
+    </p>
+
+  </section>
+
+
+  <!-- =========================
+       FEATURED PROJECTS
+  ========================== -->
+
+  <main id="projects" class="max-w-6xl mx-auto px-5 py-20">
+
+    <div class="mb-8">
+
+      <p class="section-label">04 // SELECTED WORK</p>
+
+      <h2 class="text-3xl font-bold">
+        Featured Projects
+      </h2>
+
+    </div>
+
+    <div id="filterBar" class="flex flex-wrap gap-2 mb-8">
+
+      <button class="filter-btn active px-4 py-2 rounded-full text-xs mono"
+              data-filter="all">
+        All
+      </button>
+
+      <button class="filter-btn px-4 py-2 rounded-full text-xs mono"
+              data-filter="robotics">
+        Robotics
+      </button>
+
+      <button class="filter-btn px-4 py-2 rounded-full text-xs mono"
+              data-filter="ai">
+        Deep Learning & AI
+      </button>
+
+      <button class="filter-btn px-4 py-2 rounded-full text-xs mono"
+              data-filter="embedded">
+        Embedded & Hardware
+      </button>
+
+    </div>
+
 
     <div id="projectGrid" class="grid md:grid-cols-2 gap-6">
 
-      <article class="card rounded-xl p-6 flex flex-col cursor-pointer"
-               data-cat="embedded" onclick="openModal('lidar')">
-        <div class="flex items-start justify-between mb-3">
-          <i data-lucide="radar" class="w-6 h-6 text-[var(--cyan)]"></i>
-          <div class="flex gap-1.5 flex-wrap justify-end">
-            <span class="tag">Embedded Systems</span>
+      <!-- LIDAR -->
+
+      <article class="card rounded-xl p-6 cursor-pointer"
+               data-cat="embedded"
+               onclick="openModal('lidar')">
+
+        <div class="flex justify-between items-start mb-4">
+
+          <i data-lucide="radar" class="w-6 h-6 text-[var(--pink)]"></i>
+
+          <div class="flex flex-wrap gap-2">
+            <span class="tag">Embedded</span>
             <span class="tag">Sensors</span>
-            <span class="tag">Point Cloud</span>
           </div>
+
         </div>
 
-        <h3 class="text-lg font-bold">EchoSweep — DIY Low-Cost LiDAR Perception System</h3>
-        <p class="text-xs mono text-[var(--text-dim)] mt-1">ToF Sensor &amp; Servo-Driven Scanning Mechanism</p>
+        <h3 class="text-lg font-bold">
+          EchoSweep — DIY LiDAR Perception System
+        </h3>
 
-        <p class="text-sm text-[var(--text-dim)] mt-3 leading-relaxed">
-          An environmental scanning prototype built around a VL53L0X ToF sensor and Arduino Nano,
-          with embedded firmware, coordinate conversion, point-cloud generation and offset-based calibration.
+        <p class="text-xs mono text-[var(--dim)] mt-2">
+          ToF Sensor & Servo-Driven Scanning Mechanism
         </p>
 
-        <div class="grid grid-cols-2 gap-3 mt-4">
-          <div class="rounded-md border border-[var(--border)] p-3">
-            <p class="text-sm font-bold mono" style="color:var(--amber)">Custom CAD</p>
-            <p class="text-[10px] text-[var(--text-dim)] mt-0.5">SolidWorks</p>
-          </div>
-          <div class="rounded-md border border-[var(--border)] p-3">
-            <p class="text-sm font-bold mono" style="color:var(--amber)">Coordinate Conversion</p>
-            <p class="text-[10px] text-[var(--text-dim)] mt-0.5">Range data to point cloud</p>
-          </div>
+        <p class="text-sm text-[var(--dim)] mt-4 leading-relaxed">
+          Built a 2D scanning prototype using an Arduino Nano and VL53L0X
+          Time-of-Flight sensor, with embedded firmware, synchronized
+          sensor acquisition and polar-to-Cartesian point-cloud generation.
+        </p>
+
+        <div class="flex flex-wrap gap-2 mt-5">
+          <span class="tag">Arduino Nano</span>
+          <span class="tag">Embedded C++</span>
+          <span class="tag">VL53L0X</span>
+          <span class="tag">SolidWorks</span>
+          <span class="tag">Calibration</span>
         </div>
 
-        <div class="flex flex-wrap gap-1.5 mt-4">
-          <span class="tag">Arduino Nano</span><span class="tag">Embedded C++</span>
-          <span class="tag">VL53L0X</span><span class="tag">Serial</span>
-          <span class="tag">SolidWorks</span><span class="tag">NumPy</span>
-        </div>
+        <p class="text-sm text-[var(--pink)] mt-6">
+          View project details →
+        </p>
 
-        <div class="flex items-center gap-4 mt-5">
-          <span class="text-sm font-semibold text-[var(--cyan)] flex items-center gap-1">
-            View Build &amp; Calibration <i data-lucide="arrow-right" class="w-4 h-4"></i>
-          </span>
-          <a href="https://github.com/9scarface11/Scaled-Down-Lidar-Setup"
-             target="_blank" rel="noopener" onclick="event.stopPropagation()"
-             class="ml-auto text-[var(--text-dim)] hover:text-white transition flex items-center gap-1 text-xs mono">
-            <i data-lucide="github" class="w-4 h-4"></i> Repo
-          </a>
-        </div>
       </article>
 
-      <article class="card rounded-xl p-6 flex flex-col cursor-pointer"
-               data-cat="ai" onclick="openModal('paint')">
-        <div class="flex items-start justify-between mb-3">
-          <i data-lucide="scan-eye" class="w-6 h-6 text-[var(--cyan)]"></i>
-          <div class="flex gap-1.5 flex-wrap justify-end">
+
+      <!-- PAINT DEFECT -->
+
+      <article class="card rounded-xl p-6 cursor-pointer"
+               data-cat="ai"
+               onclick="openModal('paint')">
+
+        <div class="flex justify-between items-start mb-4">
+
+          <i data-lucide="scan-eye" class="w-6 h-6 text-[var(--pink)]"></i>
+
+          <div class="flex flex-wrap gap-2">
             <span class="tag">Computer Vision</span>
             <span class="tag">Deep Learning</span>
-            <span class="tag">ROS 2</span>
           </div>
+
         </div>
 
-        <h3 class="text-lg font-bold">Automatic Paint Defect Detection &amp; Correction</h3>
-        <p class="text-xs mono text-[var(--text-dim)] mt-1">CNN-Based Paint Defect Detection for Robotic Inspection</p>
+        <h3 class="text-lg font-bold">
+          Automatic Paint Defect Detection
+        </h3>
 
-        <p class="text-sm text-[var(--text-dim)] mt-3 leading-relaxed">
-          A fine-tuned ResNet18 identifies surface-coating imperfections,
-          with a modular camera-to-robot inspection workflow explored using ROS 2 and simulation tools.
+        <p class="text-xs mono text-[var(--dim)] mt-2">
+          CNN-Based Surface Inspection
         </p>
 
-        <div class="grid grid-cols-2 gap-3 mt-4">
-          <div class="rounded-md border border-[var(--border)] p-3">
-            <p class="text-xl font-bold mono" style="color:var(--emerald)">91%</p>
-            <p class="text-[10px] text-[var(--text-dim)] mt-0.5">Validation accuracy</p>
+        <p class="text-sm text-[var(--dim)] mt-4 leading-relaxed">
+          Fine-tuned ResNet18 for surface defect classification and explored
+          a camera-to-robot inspection workflow using ROS 2 and simulation tools.
+        </p>
+
+        <div class="grid grid-cols-2 gap-3 mt-5">
+
+          <div class="border border-[var(--border)] rounded-md p-3">
+            <p class="text-xl font-bold text-[var(--pink)]">91%</p>
+            <p class="text-xs text-[var(--dim)]">Validation Accuracy</p>
           </div>
-          <div class="rounded-md border border-[var(--border)] p-3">
-            <p class="text-xl font-bold mono" style="color:var(--emerald)">0.85</p>
-            <p class="text-[10px] text-[var(--text-dim)] mt-0.5">F1-score</p>
+
+          <div class="border border-[var(--border)] rounded-md p-3">
+            <p class="text-xl font-bold text-[var(--pink)]">0.85</p>
+            <p class="text-xs text-[var(--dim)]">F1 Score</p>
           </div>
+
         </div>
 
-        <div class="flex flex-wrap gap-1.5 mt-4">
-          <span class="tag">PyTorch</span><span class="tag">ResNet18</span>
-          <span class="tag">OpenCV</span><span class="tag">ROS 2 Jazzy</span>
-          <span class="tag">Gazebo Sim</span><span class="tag">RViz2</span>
+        <div class="flex flex-wrap gap-2 mt-5">
+          <span class="tag">PyTorch</span>
+          <span class="tag">ResNet18</span>
+          <span class="tag">OpenCV</span>
+          <span class="tag">ROS 2</span>
+          <span class="tag">Gazebo</span>
         </div>
 
-        <div class="flex items-center gap-4 mt-5">
-          <span class="text-sm font-semibold text-[var(--cyan)] flex items-center gap-1">
-            View Architecture &amp; Results <i data-lucide="arrow-right" class="w-4 h-4"></i>
-          </span>
-          <a href="https://github.com/9scarface11/Automatic-Paint-Defect-Detection-and-Correction"
-             target="_blank" rel="noopener" onclick="event.stopPropagation()"
-             class="ml-auto text-[var(--text-dim)] hover:text-white transition flex items-center gap-1 text-xs mono">
-            <i data-lucide="github" class="w-4 h-4"></i> Repo
-          </a>
-        </div>
+        <p class="text-sm text-[var(--pink)] mt-6">
+          View project details →
+        </p>
+
       </article>
 
-      <article class="card rounded-xl p-6 flex flex-col cursor-pointer"
-               data-cat="robotics" onclick="openModal('robotics')">
-        <div class="flex items-start justify-between mb-3">
-          <i data-lucide="axis-3d" class="w-6 h-6 text-[var(--cyan)]"></i>
-          <div class="flex gap-1.5 flex-wrap justify-end">
-            <span class="tag">C++</span><span class="tag">Kinematics</span><span class="tag">Jacobians</span>
-          </div>
+
+      <!-- MANIPULATOR -->
+
+      <article class="card rounded-xl p-6 cursor-pointer"
+               data-cat="robotics"
+               onclick="openModal('robotics')">
+
+        <div class="flex justify-between items-start mb-4">
+
+          <i data-lucide="axis-3d" class="w-6 h-6 text-[var(--pink)]"></i>
+
+          <span class="tag">Robotics & Motion</span>
+
         </div>
 
-        <h3 class="text-lg font-bold">C++ Manipulator Kinematics &amp; Jacobians</h3>
-        <p class="text-xs mono text-[var(--text-dim)] mt-1">From-Scratch Mathematical Modeling &amp; Control</p>
+        <h3 class="text-lg font-bold">
+          C++ Manipulator Kinematics & Jacobians
+        </h3>
 
-        <p class="text-sm text-[var(--text-dim)] mt-3 leading-relaxed">
-          A lightweight C++ library for forward/inverse kinematics and Jacobian matrices for multi-DOF manipulators,
-          including numerical IK and singularity handling.
+        <p class="text-xs mono text-[var(--dim)] mt-2">
+          Mathematical Modelling & Motion Computation
         </p>
 
-        <div class="mt-4 space-y-2 text-xs text-[var(--text-dim)]">
-          <p>01 &nbsp; Mathematical Modeling (D-H Parameters)</p>
-          <p>02 &nbsp; Forward Kinematics</p>
-          <p>03 &nbsp; Jacobian Matrix Computation</p>
-          <p>04 &nbsp; Numerical Inverse Kinematics</p>
-          <p>05 &nbsp; Singularity Handling</p>
+        <p class="text-sm text-[var(--dim)] mt-4 leading-relaxed">
+          A lightweight C++ implementation for forward and inverse
+          kinematics, Jacobian computation and numerical manipulator motion.
+        </p>
+
+        <div class="flex flex-wrap gap-2 mt-5">
+          <span class="tag">C++</span>
+          <span class="tag">Linear Algebra</span>
+          <span class="tag">Eigen</span>
+          <span class="tag">Jacobians</span>
         </div>
 
-        <div class="flex flex-wrap gap-1.5 mt-4">
-          <span class="tag">C++</span><span class="tag">Linear Algebra</span>
-          <span class="tag">Eigen</span><span class="tag">Jacobians</span>
-        </div>
+        <p class="text-sm text-[var(--pink)] mt-6">
+          View project details →
+        </p>
 
-        <div class="flex items-center gap-4 mt-5">
-          <span class="text-sm font-semibold text-[var(--cyan)] flex items-center gap-1">
-            View Math Pipeline <i data-lucide="arrow-right" class="w-4 h-4"></i>
-          </span>
-          <a href="https://github.com/9scarface11/Robotics-Motion"
-             target="_blank" rel="noopener" onclick="event.stopPropagation()"
-             class="ml-auto text-[var(--text-dim)] hover:text-white transition flex items-center gap-1 text-xs mono">
-            <i data-lucide="github" class="w-4 h-4"></i> Repo
-          </a>
-        </div>
       </article>
 
-      <article class="card rounded-xl p-6 flex flex-col cursor-pointer"
-               data-cat="embedded" onclick="openModal('mechanism')">
-        <div class="flex items-start justify-between mb-3">
-          <i data-lucide="box" class="w-6 h-6 text-[var(--cyan)]"></i>
-          <div class="flex gap-1.5 flex-wrap justify-end">
-            <span class="tag">Mechanical Design</span>
-            <span class="tag">CAD</span>
-            <span class="tag">Prototyping</span>
-          </div>
+
+      <!-- MECHANISM -->
+
+      <article class="card rounded-xl p-6 cursor-pointer"
+               data-cat="embedded"
+               onclick="openModal('mechanism')">
+
+        <div class="flex justify-between items-start mb-4">
+
+          <i data-lucide="box" class="w-6 h-6 text-[var(--pink)]"></i>
+
+          <span class="tag">Mechanical Design</span>
+
         </div>
 
-        <h3 class="text-lg font-bold">3D Mechanism — Light Socket / Electro-Mechanical Assembly</h3>
-        <p class="text-xs mono text-[var(--text-dim)] mt-1">Precision Mechanical Design &amp; Kinematic Prototyping</p>
+        <h3 class="text-lg font-bold">
+          3D Mechanism & Light Socket Assembly
+        </h3>
 
-        <p class="text-sm text-[var(--text-dim)] mt-3 leading-relaxed">
-          A mechanical socket mechanism designed around structural integrity, contact tolerances,
-          functional motion constraints and additive-manufacturing feasibility.
+        <p class="text-xs mono text-[var(--dim)] mt-2">
+          CAD Modelling & Mechanical Prototyping
         </p>
 
-        <div class="flex flex-wrap gap-1.5 mt-4">
-          <span class="tag">SolidWorks</span><span class="tag">CAD Modeling</span>
-          <span class="tag">Mechanism Kinematics</span><span class="tag">DFM</span>
-          <span class="tag">Rapid Prototyping</span>
+        <p class="text-sm text-[var(--dim)] mt-4 leading-relaxed">
+          Mechanical component design with attention to geometry,
+          clearances, assembly constraints and manufacturing feasibility.
+        </p>
+
+        <div class="flex flex-wrap gap-2 mt-5">
+          <span class="tag">SolidWorks</span>
+          <span class="tag">CAD</span>
+          <span class="tag">DFM</span>
+          <span class="tag">Prototyping</span>
         </div>
 
-        <div class="flex items-center gap-4 mt-5">
-          <span class="text-sm font-semibold text-[var(--cyan)] flex items-center gap-1">
-            View Design Notes <i data-lucide="arrow-right" class="w-4 h-4"></i>
-          </span>
-          <a href="https://github.com/9scarface11/Adjustable-Light-Bracket"
-             target="_blank" rel="noopener" onclick="event.stopPropagation()"
-             class="ml-auto text-[var(--text-dim)] hover:text-white transition flex items-center gap-1 text-xs mono">
-            <i data-lucide="github" class="w-4 h-4"></i> Repo
-          </a>
-        </div>
+        <p class="text-sm text-[var(--pink)] mt-6">
+          View project details →
+        </p>
+
       </article>
 
-      <article class="card rounded-xl p-6 flex flex-col md:col-span-2 cursor-pointer"
-               data-cat="ai" onclick="openModal('rul')">
-        <div class="flex items-start justify-between mb-3">
-          <i data-lucide="battery-charging" class="w-6 h-6 text-[var(--cyan)]"></i>
-          <div class="flex gap-1.5 flex-wrap justify-end">
-            <span class="tag">Machine Learning</span>
-            <span class="tag">Time Series</span>
-            <span class="tag">Predictive Maintenance</span>
-          </div>
+
+      <!-- BATTERY -->
+
+      <article class="card rounded-xl p-6 cursor-pointer md:col-span-2"
+               data-cat="ai"
+               onclick="openModal('battery')">
+
+        <div class="flex justify-between items-start mb-4">
+
+          <i data-lucide="battery-charging" class="w-6 h-6 text-[var(--pink)]"></i>
+
+          <span class="tag">Machine Learning</span>
+
         </div>
 
-        <h3 class="text-lg font-bold">Battery Remaining Useful Life (RUL) Prediction</h3>
-        <p class="text-xs mono text-[var(--text-dim)] mt-1">Battery Health Prognostics Using VAE–LSTM</p>
+        <h3 class="text-lg font-bold">
+          Battery Remaining Useful Life Prediction
+        </h3>
 
-        <p class="text-sm text-[var(--text-dim)] mt-3 leading-relaxed">
-          A deep-learning framework for lithium-ion battery degradation modelling on NASA cycling data.
-          A VAE learns a latent health representation and an LSTM models temporal degradation over a 20-cycle sliding window.
+        <p class="text-xs mono text-[var(--dim)] mt-2">
+          NASA Battery Dataset · VAE + LSTM
         </p>
 
-        <div class="grid grid-cols-2 gap-3 mt-4 max-w-md">
-          <div class="rounded-md border border-[var(--border)] p-3">
-            <p class="text-xl font-bold mono text-[var(--cyan)]">20 Cycles</p>
-            <p class="text-[10px] text-[var(--text-dim)] mt-0.5">Sliding-window length</p>
-          </div>
-          <div class="rounded-md border border-[var(--border)] p-3">
-            <p class="text-xl font-bold mono text-[var(--cyan)]">VAE + LSTM</p>
-            <p class="text-[10px] text-[var(--text-dim)] mt-0.5">Representation + sequence</p>
-          </div>
+        <p class="text-sm text-[var(--dim)] mt-4 leading-relaxed">
+          A time-series deep-learning pipeline for battery degradation
+          modelling. A Variational Autoencoder learns compact latent
+          representations, while an LSTM models temporal degradation
+          trajectories for Remaining Useful Life estimation.
+        </p>
+
+        <div class="flex flex-wrap gap-2 mt-5">
+          <span class="tag">Python</span>
+          <span class="tag">Keras</span>
+          <span class="tag">VAE</span>
+          <span class="tag">LSTM</span>
+          <span class="tag">NASA Dataset</span>
         </div>
 
-        <div class="flex flex-wrap gap-1.5 mt-4">
-          <span class="tag">Python</span><span class="tag">Keras</span>
-          <span class="tag">NumPy</span><span class="tag">Pandas</span>
-          <span class="tag">Scikit-learn</span><span class="tag">LSTM</span><span class="tag">VAE</span>
-        </div>
+        <p class="text-sm text-[var(--pink)] mt-6">
+          View project details →
+        </p>
 
-        <div class="flex items-center gap-4 mt-5">
-          <span class="text-sm font-semibold text-[var(--cyan)] flex items-center gap-1">
-            View Methodology &amp; Pipeline <i data-lucide="arrow-right" class="w-4 h-4"></i>
-          </span>
-          <a href="https://github.com/9scarface11/Battery-Remaining-Useful-Life"
-             target="_blank" rel="noopener" onclick="event.stopPropagation()"
-             class="ml-auto text-[var(--text-dim)] hover:text-white transition flex items-center gap-1 text-xs mono">
-            <i data-lucide="github" class="w-4 h-4"></i> Repo
-          </a>
-        </div>
       </article>
 
     </div>
   </main>
-    <!-- PHOTO CAROUSEL -->
-  <section id="gallery" class="max-w-6xl mx-auto px-5 py-16 border-t border-[var(--border-soft)]">
-    <div class="mb-8">
-      <p class="mono text-xs text-[var(--cyan)] mb-2">04 // Visual Showcase</p>
-      <h2 class="text-3xl font-bold">Engineering in Frames</h2>
-      <p class="text-sm text-[var(--text-dim)] mt-3">
-        Prototypes, experiments, simulations and things built along the way.
-      </p>
-    </div>
 
-    <div class="relative group">
-      <div id="photoCarousel" class="carousel-viewport" tabindex="0" aria-label="Project photo carousel">
-        <div id="carouselTrack" class="carousel-track"></div>
-      </div>
 
-      <button id="carouselPrev" class="carousel-arrow carousel-prev" type="button" aria-label="Previous photo">
-        <i data-lucide="chevron-left"></i>
+  <!-- =========================
+       SKILLS
+  ========================== -->
+
+  <section id="skills" class="max-w-6xl mx-auto px-5 py-16 border-t border-[var(--border-soft)]">
+
+    <p class="section-label">05 // TECHNICAL STACK</p>
+
+    <h2 class="text-3xl font-bold mb-8">
+      Interactive Skills Stack
+    </h2>
+
+    <div id="skillTabs" class="flex flex-wrap gap-2 mb-6">
+
+      <button class="skill-btn active px-4 py-2 rounded-lg text-xs mono"
+              data-skill="robotics">
+        Robotics
       </button>
 
-      <button id="carouselNext" class="carousel-arrow carousel-next" type="button" aria-label="Next photo">
-        <i data-lucide="chevron-right"></i>
+      <button class="skill-btn px-4 py-2 rounded-lg text-xs mono"
+              data-skill="programming">
+        Programming
       </button>
-    </div>
 
-    <div class="flex items-center justify-between flex-wrap gap-3 mt-5">
-      <div class="flex items-center gap-3">
-        <button id="carouselPause" class="gallery-control mono" type="button">
-          <i data-lucide="pause" class="w-4 h-4"></i>
-          <span>Pause</span>
-        </button>
-        <span id="carouselCounter" class="mono text-xs text-[var(--text-dim)]">01 / 05</span>
-      </div>
+      <button class="skill-btn px-4 py-2 rounded-lg text-xs mono"
+              data-skill="ai">
+        AI & Vision
+      </button>
 
-      <div id="carouselDots" class="flex items-center gap-2" aria-label="Choose gallery slide"></div>
-    </div>
+      <button class="skill-btn px-4 py-2 rounded-lg text-xs mono"
+              data-skill="hardware">
+        Hardware
+      </button>
 
-    <p class="text-[11px] text-[var(--text-dim)] mt-3">
-      Tip: hover to pause, use the arrows or dots to navigate, swipe on mobile,
-      or click a photo to enlarge it.
-    </p>
-  </section>
+      <button class="skill-btn px-4 py-2 rounded-lg text-xs mono"
+              data-skill="design">
+        CAD & Design
+      </button>
 
-  <!-- INTERACTIVE SKILLS -->
-  <section id="architecture" class="max-w-6xl mx-auto px-5 py-16 border-t border-[var(--border-soft)]">
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-      <div>
-        <p class="mono text-xs text-[var(--cyan)] mb-2">05 // Core Competencies &amp; Tooling</p>
-        <h2 class="text-3xl font-bold">Interactive Skills Stack</h2>
-      </div>
-
-      <div class="flex flex-wrap gap-2" id="skillTabs">
-        <button type="button" class="skill-btn active px-3.5 py-1.5 rounded-lg text-xs mono" data-skill="robotics">Robotics</button>
-        <button type="button" class="skill-btn px-3.5 py-1.5 rounded-lg text-xs mono" data-skill="simulation">Simulation</button>
-        <button type="button" class="skill-btn px-3.5 py-1.5 rounded-lg text-xs mono" data-skill="programming">Programming</button>
-        <button type="button" class="skill-btn px-3.5 py-1.5 rounded-lg text-xs mono" data-skill="ai">AI &amp; Perception</button>
-        <button type="button" class="skill-btn px-3.5 py-1.5 rounded-lg text-xs mono" data-skill="hardware">Hardware</button>
-        <button type="button" class="skill-btn px-3.5 py-1.5 rounded-lg text-xs mono" data-skill="design">Design &amp; CAD</button>
-      </div>
     </div>
 
     <div id="skillsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
   </section>
 
-  <!-- CONTACT -->
+
+  <!-- =========================
+       CONTACT
+  ========================== -->
+
   <footer id="contact" class="max-w-6xl mx-auto px-5 py-20 border-t border-[var(--border-soft)]">
+
     <div class="grid md:grid-cols-2 gap-12">
+
       <div>
-        <p class="mono text-xs text-[var(--cyan)] mb-2">06 // Let's Talk</p>
-        <h2 class="text-3xl font-bold mb-4">Get in Touch</h2>
-        <p class="text-[var(--text-dim)] max-w-sm leading-relaxed">
-          Open to robotics, perception and embedded-robotics opportunities.
-          Reach out directly or send a note here.
+
+        <p class="section-label">06 // GET IN TOUCH</p>
+
+        <h2 class="text-3xl font-bold">
+          Let's Build Something.
+        </h2>
+
+        <p class="text-sm text-[var(--dim)] mt-5 max-w-sm leading-relaxed">
+          Interested in robotics, perception, embedded systems
+          and intelligent automation. Feel free to reach out.
         </p>
 
         <div class="flex gap-4 mt-8">
-          <a href="https://github.com/9scarface11" target="_blank" rel="noopener"
-             class="w-10 h-10 rounded-md border border-[var(--border)] flex items-center justify-center hover:border-[var(--cyan)] transition"
-             title="GitHub">
-            <i data-lucide="github" class="w-4 h-4"></i>
+
+          <a href="https://github.com/9scarface11"
+             target="_blank"
+             rel="noopener"
+             class="w-11 h-11 rounded-md border border-[var(--border)] flex items-center justify-center hover:border-[var(--pink)]">
+            <i data-lucide="github"></i>
           </a>
 
-          <a href="https://www.linkedin.com/in/mehul-rathore-760445250/" target="_blank" rel="noopener"
-             class="w-10 h-10 rounded-md border border-[var(--border)] flex items-center justify-center hover:border-[var(--cyan)] transition"
-             title="LinkedIn">
-            <i data-lucide="linkedin" class="w-4 h-4"></i>
+          <a href="https://www.linkedin.com/in/mehul-rathore-760445250/"
+             target="_blank"
+             rel="noopener"
+             class="w-11 h-11 rounded-md border border-[var(--border)] flex items-center justify-center hover:border-[var(--pink)]">
+            <i data-lucide="linkedin"></i>
           </a>
 
           <a href="mailto:rathoremehul07@gmail.com"
-             class="w-10 h-10 rounded-md border border-[var(--border)] flex items-center justify-center hover:border-[var(--cyan)] transition"
-             title="Email">
-            <i data-lucide="mail" class="w-4 h-4"></i>
+             class="w-11 h-11 rounded-md border border-[var(--border)] flex items-center justify-center hover:border-[var(--pink)]">
+            <i data-lucide="mail"></i>
           </a>
+
         </div>
+
       </div>
 
+
       <form id="contactForm" class="space-y-4">
-        <input required name="name" placeholder="Name" autocomplete="name"
+
+        <input name="name"
+               required
+               placeholder="Your Name"
                class="w-full rounded-md px-4 py-3 text-sm">
 
-        <input required type="email" name="email" placeholder="Email" autocomplete="email"
+        <input name="email"
+               type="email"
+               required
+               placeholder="Your Email"
                class="w-full rounded-md px-4 py-3 text-sm">
 
-        <textarea required name="message" rows="4" placeholder="Message"
+        <textarea name="message"
+                  required
+                  rows="4"
+                  placeholder="Your Message"
                   class="w-full rounded-md px-4 py-3 text-sm"></textarea>
 
-        <button type="submit" id="submitBtn" class="px-5 py-3 rounded-md font-semibold text-sm"
-                style="background:linear-gradient(135deg,var(--cyan),var(--blue));color:#fff">
+        <button type="submit"
+                class="px-5 py-3 rounded-md font-semibold text-sm"
+                style="background:linear-gradient(135deg,var(--pink),var(--pink2))">
           Send Message
         </button>
 
-        <p class="text-[11px] text-[var(--text-dim)]">
-          The form needs a Web3Forms access key before it can send messages.
-          Email links above work without that setup.
+        <p class="text-xs text-[var(--dim)]">
+          Contact form requires a Web3Forms access key.
+          You can also contact me directly through email.
         </p>
+
       </form>
+
     </div>
 
-    <div class="mt-16 flex flex-col items-center gap-4">
-      <img src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2F9scarface11.github.io&label=VISITORS&labelColor=%231a0c10&countColor=%23ff2e63&style=flat-square"
-           alt="Visitor count" class="h-6 rounded" loading="lazy">
-
-      <p class="text-xs text-[var(--text-dim)] text-center">
-        © 2026 Mehul. Built with robotics, machine learning and a lot of debugging.
-      </p>
+    <div class="mt-16 text-center text-xs text-[var(--dim)]">
+      © 2026 Mehul Rathore. Built with engineering and curiosity.
     </div>
+
   </footer>
 
-  <!-- PROJECT MODAL -->
-  <div id="modalBackdrop"
-       class="fixed inset-0 z-[60] modal-backdrop hidden items-center justify-center p-4"
-       style="padding-top:calc(1rem + env(safe-area-inset-top,0px))"
-       role="dialog" aria-modal="true" aria-label="Project details">
 
-    <div class="card rounded-xl max-w-3xl w-full max-h-[88vh] overflow-y-auto scrollbar-thin p-6 md:p-8 relative">
-      <button type="button" onclick="closeModal()"
-              class="absolute top-5 right-5 text-[var(--text-dim)] hover:text-white p-1 z-10"
-              title="Close" aria-label="Close dialog">
-        <i data-lucide="x" class="w-5 h-5"></i>
+  <!-- =========================
+       PROJECT DETAILS MODAL
+  ========================== -->
+
+  <div id="projectModal"
+       class="fixed inset-0 z-[60] modal-backdrop hidden items-center justify-center p-4"
+       role="dialog"
+       aria-modal="true">
+
+    <div class="card modal-content rounded-xl max-w-3xl w-full p-7 relative">
+
+      <button id="closeProjectModal"
+              class="absolute right-5 top-5 text-[var(--dim)] hover:text-white"
+              aria-label="Close project details">
+        <i data-lucide="x"></i>
       </button>
 
-      <div id="modalContent" class="pr-5"></div>
+      <div id="projectModalContent" class="pr-5"></div>
+
     </div>
   </div>
 
-  <!-- IMAGE LIGHTBOX -->
-  <div id="lightbox"
-       class="fixed inset-0 z-[80] modal-backdrop hidden items-center justify-center p-4"
-       role="dialog" aria-modal="true" aria-label="Expanded gallery image">
 
-    <button id="lightboxClose"
-            class="absolute top-5 right-5 p-2 rounded-full border border-white/20 text-white"
+  <!-- =========================
+       IMAGE LIGHTBOX
+  ========================== -->
+
+  <div id="lightbox"
+       class="fixed inset-0 z-[80] modal-backdrop hidden items-center justify-center p-5"
+       role="dialog"
+       aria-modal="true">
+
+    <button id="closeLightbox"
+            class="absolute top-5 right-5 text-white border border-white/30 rounded-full p-2"
             aria-label="Close enlarged image">
       <i data-lucide="x"></i>
     </button>
 
-    <div class="max-w-6xl w-full flex flex-col items-center gap-3">
-      <img id="lightboxImage" class="lightbox-image rounded-lg" src="" alt="">
+    <div class="flex flex-col items-center gap-4 max-w-6xl w-full">
+
+      <img id="lightboxImage"
+           class="lightbox-image rounded-lg"
+           src=""
+           alt="Expanded project image">
+
       <p id="lightboxCaption" class="text-sm text-white text-center"></p>
+
     </div>
   </div>
 
-  <!-- TOAST -->
-  <div id="toast"
-       class="toast fixed bottom-6 left-1/2 z-[90] px-5 py-3 rounded-lg text-sm font-medium flex items-center gap-2"
-       style="background:var(--surface);border:1px solid var(--emerald);bottom:calc(1.5rem + env(safe-area-inset-bottom,0px))">
-    <i data-lucide="check-circle-2" class="w-4 h-4" style="color:var(--emerald)"></i>
-    <span id="toastText">Message sent</span>
-  </div>
-    <script>
-    // ------------------------------------------------------------
-    // MOBILE NAVIGATION
-    // ------------------------------------------------------------
+
+  <!-- =========================
+       JAVASCRIPT
+  ========================== -->
+
+  <script>
+
+    // ==========================================
+    // 1. NAVIGATION
+    // ==========================================
+
+    const menuBtn = document.getElementById('menuBtn');
     const mobileMenu = document.getElementById('mobileMenu');
 
-    document.getElementById('menuBtn').addEventListener('click', () => {
+    menuBtn.addEventListener('click', () => {
       mobileMenu.classList.toggle('hidden');
     });
 
     mobileMenu.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
-    });
-
-    // ------------------------------------------------------------
-    // PROJECT FILTERS
-    // ------------------------------------------------------------
-    const projectFilterBtns = document.querySelectorAll('#filterBar .filter-btn');
-
-    projectFilterBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        projectFilterBtns.forEach(item => item.classList.remove('active'));
-        btn.classList.add('active');
-
-        const filter = btn.dataset.filter;
-
-        document.querySelectorAll('#projectGrid article').forEach(card => {
-          card.classList.toggle(
-            'proj-hidden',
-            filter !== 'all' && card.dataset.cat !== filter
-          );
-        });
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
       });
     });
 
-    // ------------------------------------------------------------
-    // SKILLS DATA AND RENDERING
-    // ------------------------------------------------------------
-    const skillsData = {
-      robotics: [
-        {
-          name:'C++ Kinematics',
-          icon:'<i class="devicon-cplusplus-plain colored text-2xl"></i>',
-          role:'Forward/inverse kinematics algorithms and Jacobian matrix computation.',
-          projects:['Manipulator Kinematics']
-        },
-        {
-          name:'Linear Algebra / Eigen',
-          icon:'<i data-lucide="git-fork" class="w-6 h-6 text-[var(--cyan)]"></i>',
-          role:'Matrix transformations, numerical solvers and singularity handling.',
-          projects:['Manipulator Kinematics']
-        },
-        {
-          name:'D-H Parameters',
-          icon:'<i data-lucide="route" class="w-6 h-6 text-[var(--cyan)]"></i>',
-          role:'Mathematical modelling of robotic links and joints for multi-DOF arms.',
-          projects:['Manipulator Kinematics']
-        },
-        {
-          name:'ROS 2 (Jazzy)',
-          icon:'<i data-lucide="network" class="w-6 h-6 text-[var(--cyan)]"></i>',
-          role:'Distributed node graph, sensor integration and camera-streaming workflows.',
-          projects:['Paint Defect Detection']
-        }
-      ],
 
-      simulation: [
-        {
-          name:'Gazebo Sim',
-          icon:'<i data-lucide="box" class="w-6 h-6 text-[var(--cyan)]"></i>',
-          role:'Physics-based environment testing and multi-body dynamics validation.',
-          projects:['Robotics Simulation']
-        },
-        {
-          name:'RViz2',
-          icon:'<i data-lucide="eye" class="w-6 h-6 text-[var(--cyan)]"></i>',
-          role:'Sensor visualisation, TF trees and point-cloud inspection.',
-          projects:['LiDAR Perception']
-        },
-        {
-          name:'Webots',
-          icon:'<i data-lucide="bot" class="w-6 h-6 text-[var(--cyan)]"></i>',
-          role:'Rapid prototyping of mobile robotics and multi-sensor simulations.',
-          projects:['Autonomous Robotics']
-        },
-        {
-          name:'CoppeliaSim',
-          icon:'<i data-lucide="cpu" class="w-6 h-6 text-[var(--cyan)]"></i>',
-          role:'Kinematic joint validation and inverse-kinematics experiments.',
-          projects:['Kinematic Analysis']
-        }
-      ],
+    // ==========================================
+    // 2. GALLERY DATA
+    // Add images and videos here
+    // ==========================================
 
-      programming: [
-        {
-          name:'C / C++',
-          icon:'<i class="devicon-cplusplus-plain colored text-2xl"></i>',
-          role:'Performance-oriented algorithms, control logic and microcontroller firmware.',
-          projects:['LiDAR','Manipulator Kinematics']
-        },
-        {
-          name:'Python',
-          icon:'<i class="devicon-python-plain colored text-2xl"></i>',
-          role:'Deep-learning pipelines, model training and data manipulation.',
-          projects:['Battery RUL','Paint Defect Detection']
-        },
-        {
-          name:'R',
-          icon:'<i class="devicon-r-original colored text-2xl"></i>',
-          role:'Statistical computing, exploratory data analysis and distribution tests.',
-          projects:['Statistical Analysis']
-        }
-      ],
+    const galleryMedia = [
 
-      ai: [
-        {
-          name:'Keras / PyTorch',
-          icon:'<i class="devicon-pytorch-original colored text-2xl"></i>',
-          role:'Neural-network training, transfer learning and model evaluation.',
-          projects:['Battery RUL','Paint Defect Detection']
-        },
-        {
-          name:'OpenCV',
-          icon:'<i class="devicon-opencv-plain colored text-2xl"></i>',
-          role:'Image processing, geometric transforms and visual preprocessing.',
-          projects:['Paint Defect Detection']
-        },
-        {
-          name:'ResNet18 / CNNs',
-          icon:'<i data-lucide="scan-eye" class="w-6 h-6 text-[var(--cyan)]"></i>',
-          role:'Visual feature extraction and surface-defect classification.',
-          projects:['Paint Defect Detection']
-        },
-        {
-          name:'VAE + LSTM',
-          icon:'<i data-lucide="brain-circuit" class="w-6 h-6 text-[var(--cyan)]"></i>',
-          role:'Latent health representations and sequential temporal forecasting.',
-          projects:['Battery RUL Prediction']
-        },
-        {
-          name:'SHAP & PDP',
-          icon:'<i data-lucide="chart-no-axes-combined" class="w-6 h-6 text-[var(--cyan)]"></i>',
-          role:'Model interpretability, feature importance and partial-dependence analysis.',
-          projects:['Model Explainability']
-        }
-      ],
-
-      hardware: [
-        {
-          name:'Arduino Nano',
-          icon:'<i class="devicon-arduino-plain colored text-2xl"></i>',
-          role:'Microcontroller orchestration and sensor polling.',
-          projects:['EchoSweep LiDAR']
-        },
-        {
-          name:'VL53L0X ToF',
-          icon:'<i data-lucide="radar" class="w-6 h-6 text-[var(--cyan)]"></i>',
-          role:'Time-of-flight distance measurement and offset calibration.',
-          projects:['EchoSweep LiDAR']
-        },
-        {
-          name:'MPU6050',
-          icon:'<i data-lucide="compass" class="w-6 h-6 text-[var(--cyan)]"></i>',
-          role:'Six-axis inertial sensing using a gyroscope and accelerometer.',
-          projects:['VTOL Aeroclub']
-        },
-        {
-          name:'Servo Actuators',
-          icon:'<i data-lucide="refresh-cw" class="w-6 h-6 text-[var(--cyan)]"></i>',
-          role:'Pan-tilt positioning for sensor scanning mechanisms.',
-          projects:['EchoSweep LiDAR']
-        }
-      ],
-
-      design: [
-        {
-          name:'SolidWorks',
-          icon:'<i data-lucide="box" class="w-6 h-6 text-[var(--cyan)]"></i>',
-          role:'Parametric modelling, mechanical assemblies and design for manufacturing.',
-          projects:['EchoSweep LiDAR','Light Socket Assembly']
-        },
-        {
-          name:'Fusion 360',
-          icon:'<i data-lucide="layers" class="w-6 h-6 text-[var(--cyan)]"></i>',
-          role:'Mechanical component modelling, brackets and prototyping workflows.',
-          projects:['Mechanical Prototyping']
-        }
-      ]
-    };
-
-    function renderSkills(category) {
-      const container = document.getElementById('skillsGrid');
-      const items = skillsData[category] || [];
-
-      container.innerHTML = items.map(item => `
-        <div class="card rounded-xl p-5 border border-[var(--border)] flex flex-col justify-between">
-          <div>
-            <div class="flex items-center gap-3 mb-3">
-              <div class="w-9 h-9 rounded-lg flex items-center justify-center border border-[var(--border)]"
-                   style="background:#10080b">${item.icon}</div>
-              <h4 class="font-bold text-sm text-[var(--text)]">${item.name}</h4>
-            </div>
-            <p class="text-xs text-[var(--text-dim)] leading-relaxed mb-4">${item.role}</p>
-          </div>
-
-          <div class="pt-3 border-t border-[var(--border-soft)]">
-            <p class="text-[10px] mono text-[var(--cyan)] mb-1.5 uppercase tracking-wider">Used in:</p>
-            <div class="flex flex-wrap gap-1">
-              ${item.projects.map(project => `<span class="tag">${project}</span>`).join('')}
-            </div>
-          </div>
-        </div>
-      `).join('');
-
-      lucide.createIcons();
-    }
-
-    document.querySelectorAll('#skillTabs .skill-btn').forEach(button => {
-      button.addEventListener('click', () => {
-        document.querySelectorAll('#skillTabs .skill-btn').forEach(item => {
-          item.classList.remove('active');
-        });
-
-        button.classList.add('active');
-        renderSkills(button.dataset.skill);
-      });
-    });
-
-    // ------------------------------------------------------------
-    // PHOTO GALLERY CONFIGURATION
-    // Put your image files in the "images" folder and edit these paths.
-    // ------------------------------------------------------------
-    const galleryPhotos = [
       {
-        src:'images/lidar-setup.jpg',
-        alt:'LiDAR hardware prototype',
-        label:'EMBEDDED SYSTEMS',
-        title:'EchoSweep — LiDAR Prototype',
-        caption:'Arduino Nano · VL53L0X · Servo scanning'
+        type: 'video',
+        src: 'videos/lidar-demo.mp4',
+        poster: 'images/lidar-setup.jpg',
+        alt: 'LiDAR scanning demonstration',
+        label: 'ROBOTICS',
+        title: 'EchoSweep — Live Scanning',
+        caption: 'Arduino Nano · VL53L0X · Servo Scanning'
       },
+
       {
-        src:'images/lidar-cad.jpg',
-        alt:'LiDAR CAD assembly',
-        label:'MECHANICAL DESIGN',
-        title:'CAD & Mechanism Design',
-        caption:'SolidWorks · Mechanical prototyping'
+        type: 'image',
+        src: 'images/lidar-cad.jpg',
+        alt: 'LiDAR CAD design',
+        label: 'MECHANICAL DESIGN',
+        title: 'CAD & Mechanism Design',
+        caption: 'SolidWorks · Mechanical Prototyping'
       },
+
       {
-        src:'images/lidar-pointcloud.jpg',
-        alt:'LiDAR point cloud visualisation',
-        label:'PERCEPTION',
-        title:'3D Environment Reconstruction',
-        caption:'Range measurements · Cartesian point cloud'
+        type: 'video',
+        src: 'videos/paint-inspection.mp4',
+        poster: 'images/paint-detection.jpg',
+        alt: 'Paint inspection demonstration',
+        label: 'COMPUTER VISION',
+        title: 'Automated Paint Inspection',
+        caption: 'ResNet18 · CNN · Defect Classification'
       },
+
       {
-        src:'images/paint-detection.jpg',
-        alt:'Paint defect detection result',
-        label:'COMPUTER VISION',
-        title:'Automated Surface Inspection',
-        caption:'ResNet18 · CNN · Defect classification'
+        type: 'image',
+        src: 'images/lidar-pointcloud.jpg',
+        alt: 'LiDAR point cloud',
+        label: 'PERCEPTION',
+        title: '3D Environment Reconstruction',
+        caption: 'Range Measurements · Cartesian Point Cloud'
       },
+
       {
-        src:'images/robot-simulation.jpg',
-        alt:'Robotics simulation screenshot',
-        label:'ROBOTICS',
-        title:'Simulation & Motion',
-        caption:'ROS 2 · Gazebo · RViz'
+        type: 'video',
+        src: 'videos/robot-simulation.mp4',
+        poster: 'images/robot-simulation.jpg',
+        alt: 'Robot simulation demonstration',
+        label: 'ROBOTICS',
+        title: 'Robotic Motion & Simulation',
+        caption: 'ROS 2 · Gazebo · RViz'
+      },
+
+      {
+        type: 'image',
+        src: 'images/lidar-wiring.jpg',
+        alt: 'LiDAR electronics and wiring',
+        label: 'EMBEDDED SYSTEMS',
+        title: 'Electronics & Integration',
+        caption: 'Arduino · Sensors · Actuators'
       }
+
     ];
+
+
+    // ==========================================
+    // 3. CAROUSEL SETUP
+    // ==========================================
 
     const carousel = document.getElementById('photoCarousel');
     const track = document.getElementById('carouselTrack');
+
     const prevBtn = document.getElementById('carouselPrev');
     const nextBtn = document.getElementById('carouselNext');
+
     const pauseBtn = document.getElementById('carouselPause');
+
     const counter = document.getElementById('carouselCounter');
     const dotsContainer = document.getElementById('carouselDots');
 
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let currentSlide = 0;
-    let autoplay = !reducedMotion;
-    let carouselInterval = null;
-
     const AUTOPLAY_DELAY = 4500;
 
+    let currentSlide = 0;
+    let autoplayEnabled = true;
+    let hoverPaused = false;
+    let focusPaused = false;
+    let carouselTimer = null;
+
+    const reducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+
+    if (reducedMotion) {
+      autoplayEnabled = false;
+    }
+
+
+    // ==========================================
+    // 4. BUILD SLIDES
+    // ==========================================
+
     function buildCarousel() {
-      track.innerHTML = galleryPhotos.map((photo, index) => `
-        <article class="carousel-slide"
-                 data-slide="${index}"
-                 role="button"
-                 tabindex="0"
-                 aria-label="Enlarge ${photo.alt}">
 
-          <div class="slide-fallback">Add your photo: ${photo.src}</div>
+      track.innerHTML = galleryMedia.map((media, index) => {
 
-          <img src="${photo.src}"
-               alt="${photo.alt}"
-               loading="${index === 0 ? 'eager' : 'lazy'}">
+        let mediaHTML = '';
 
-          <div class="slide-overlay">
-            <span class="tag">${photo.label}</span>
-            <h3>${photo.title}</h3>
-            <p>${photo.caption}</p>
-          </div>
-        </article>
-      `).join('');
+        if (media.type === 'video') {
 
-      dotsContainer.innerHTML = galleryPhotos.map((photo, index) =>
-        `<button type="button"
-                 class="carousel-dot"
-                 aria-label="Go to photo ${index + 1}"
-                 data-dot="${index}"></button>`
-      ).join('');
+          mediaHTML = `
+            <video
+              class="gallery-video"
+              muted
+              loop
+              playsinline
+              controls
+              preload="metadata"
+              poster="${media.poster || ''}"
+              aria-label="${media.alt}"
+            >
+              <source src="${media.src}" type="video/mp4">
+              Your browser does not support this video.
+            </video>
+          `;
+
+        } else {
+
+          mediaHTML = `
+            <div class="slide-fallback">
+              Image not found: ${media.src}
+            </div>
+
+            <img
+              src="${media.src}"
+              alt="${media.alt}"
+              loading="${index === 0 ? 'eager' : 'lazy'}"
+            >
+          `;
+
+        }
+
+        return `
+          <article class="carousel-slide" data-slide="${index}">
+
+            ${mediaHTML}
+
+            <div class="slide-overlay">
+
+              <span class="media-type">
+                ${
+                  media.type === 'video'
+                    ? '<i data-lucide="video" class="w-3 h-3"></i> VIDEO'
+                    : '<i data-lucide="image" class="w-3 h-3"></i> IMAGE'
+                }
+                &nbsp; / &nbsp; ${media.label}
+              </span>
+
+              <h3>${media.title}</h3>
+
+              <p>${media.caption}</p>
+
+            </div>
+
+          </article>
+        `;
+
+      }).join('');
+
+
+      // Build navigation dots
+
+      dotsContainer.innerHTML = galleryMedia.map((media, index) => {
+
+        return `
+          <button
+            class="carousel-dot"
+            type="button"
+            data-dot="${index}"
+            aria-label="Go to slide ${index + 1}">
+          </button>
+        `;
+
+      }).join('');
+
+
+      // Image loading fallback
 
       track.querySelectorAll('.carousel-slide').forEach((slide, index) => {
+
         const image = slide.querySelector('img');
-        const fallback = slide.querySelector('.slide-fallback');
 
-        image.addEventListener('load', () => {
-          fallback.style.display = 'none';
-        });
+        if (image) {
 
-        image.addEventListener('error', () => {
-          image.style.display = 'none';
-          fallback.style.display = 'flex';
-        });
+          const fallback = slide.querySelector('.slide-fallback');
 
-        slide.addEventListener('click', () => openLightbox(index));
+          image.addEventListener('load', () => {
+            fallback.style.display = 'none';
+          });
 
-        slide.addEventListener('keydown', event => {
-          if (event.key === 'Enter' || event.key === ' ') {
-            event.preventDefault();
+          image.addEventListener('error', () => {
+            image.style.display = 'none';
+            fallback.style.display = 'flex';
+          });
+
+          image.addEventListener('click', () => {
             openLightbox(index);
-          }
-        });
+          });
+
+        }
+
       });
+
+
+      // Dot navigation
 
       dotsContainer.querySelectorAll('button').forEach(dot => {
+
         dot.addEventListener('click', () => {
+
           goToSlide(Number(dot.dataset.dot));
-          restartAutoplay();
+          scheduleAutoplay();
+
         });
+
       });
-
-      goToSlide(0);
-      updatePauseButton();
-      startAutoplay();
-    }
-
-    function goToSlide(index) {
-      currentSlide = (index + galleryPhotos.length) % galleryPhotos.length;
-
-      track.style.transform = `translateX(-${currentSlide * 100}%)`;
-
-      counter.textContent =
-        `${String(currentSlide + 1).padStart(2, '0')} / ${String(galleryPhotos.length).padStart(2, '0')}`;
-
-      dotsContainer.querySelectorAll('.carousel-dot').forEach((dot, dotIndex) => {
-        dot.classList.toggle('active', dotIndex === currentSlide);
-        dot.setAttribute(
-          'aria-current',
-          dotIndex === currentSlide ? 'true' : 'false'
-        );
-      });
-    }
-
-    function nextSlide() {
-      goToSlide(currentSlide + 1);
-    }
-
-    function previousSlide() {
-      goToSlide(currentSlide - 1);
-    }
-
-    function startAutoplay() {
-      clearInterval(carouselInterval);
-
-      if (autoplay && galleryPhotos.length > 1 && !document.hidden) {
-        carouselInterval = setInterval(nextSlide, AUTOPLAY_DELAY);
-      }
-    }
-
-    function stopAutoplay() {
-      clearInterval(carouselInterval);
-      carouselInterval = null;
-    }
-
-    function restartAutoplay() {
-      if (autoplay) startAutoplay();
-    }
-
-    function updatePauseButton() {
-      pauseBtn.innerHTML = autoplay
-        ? '<i data-lucide="pause" class="w-4 h-4"></i><span>Pause</span>'
-        : '<i data-lucide="play" class="w-4 h-4"></i><span>Play</span>';
 
       lucide.createIcons();
+
+      goToSlide(0);
+
     }
 
+
+    // ==========================================
+    // 5. AUTOPLAY MANAGEMENT
+    // ==========================================
+
+    function stopAutoplay() {
+
+      clearTimeout(carouselTimer);
+      carouselTimer = null;
+
+    }
+
+
+    function scheduleAutoplay() {
+
+      stopAutoplay();
+
+      if (!autoplayEnabled) return;
+      if (hoverPaused) return;
+      if (focusPaused) return;
+      if (document.hidden) return;
+
+      const activeMedia = galleryMedia[currentSlide];
+
+      // Do not automatically skip active video slides.
+      if (activeMedia.type === 'video') return;
+
+      carouselTimer = setTimeout(() => {
+
+        nextSlide();
+
+      }, AUTOPLAY_DELAY);
+
+    }
+
+
+    // ==========================================
+    // 6. GO TO SLIDE
+    // ==========================================
+
+    function goToSlide(index) {
+
+      currentSlide = (
+        index + galleryMedia.length
+      ) % galleryMedia.length;
+
+      track.style.transform =
+        `translateX(-${currentSlide * 100}%)`;
+
+
+      counter.textContent =
+        `${String(currentSlide + 1).padStart(2, '0')} / ${String(galleryMedia.length).padStart(2, '0')}`;
+
+
+      // Update dots
+
+      dotsContainer.querySelectorAll('.carousel-dot').forEach((dot, i) => {
+
+        dot.classList.toggle('active', i === currentSlide);
+
+      });
+
+
+      // Stop videos that are no longer active.
+
+      track.querySelectorAll('video').forEach(video => {
+
+        video.pause();
+
+        try {
+          video.currentTime = 0;
+        } catch (error) {}
+
+      });
+
+
+      const activeSlide = track.children[currentSlide];
+      const activeVideo = activeSlide?.querySelector('video');
+
+      if (activeVideo) {
+
+        stopAutoplay();
+
+        // Automatically play muted video when its slide becomes active.
+        activeVideo.play().catch(() => {
+          // Native video controls remain available.
+        });
+
+      } else {
+
+        scheduleAutoplay();
+
+      }
+
+    }
+
+
+    // ==========================================
+    // 7. NEXT / PREVIOUS
+    // ==========================================
+
+    function nextSlide() {
+
+      goToSlide(currentSlide + 1);
+
+    }
+
+
+    function previousSlide() {
+
+      goToSlide(currentSlide - 1);
+
+    }
+
+
     nextBtn.addEventListener('click', () => {
+
       nextSlide();
-      restartAutoplay();
+
     });
+
 
     prevBtn.addEventListener('click', () => {
+
       previousSlide();
-      restartAutoplay();
+
     });
+
+
+    // ==========================================
+    // 8. PAUSE / PLAY BUTTON
+    // ==========================================
+
+    function updatePauseButton() {
+
+      pauseBtn.innerHTML = autoplayEnabled
+
+        ? `
+          <i data-lucide="pause" class="w-4 h-4"></i>
+          <span>Pause</span>
+        `
+
+        : `
+          <i data-lucide="play" class="w-4 h-4"></i>
+          <span>Play</span>
+        `;
+
+      lucide.createIcons();
+
+    }
+
 
     pauseBtn.addEventListener('click', () => {
-      autoplay = !autoplay;
 
-      if (autoplay) startAutoplay();
-      else stopAutoplay();
+      autoplayEnabled = !autoplayEnabled;
+
+      if (autoplayEnabled) {
+
+        scheduleAutoplay();
+
+      } else {
+
+        stopAutoplay();
+
+      }
 
       updatePauseButton();
+
     });
 
-    carousel.addEventListener('mouseenter', stopAutoplay);
-    carousel.addEventListener('mouseleave', startAutoplay);
-    carousel.addEventListener('focusin', stopAutoplay);
+
+    // ==========================================
+    // 9. PAUSE ON HOVER / FOCUS
+    // ==========================================
+
+    carousel.addEventListener('mouseenter', () => {
+
+      hoverPaused = true;
+      stopAutoplay();
+
+    });
+
+
+    carousel.addEventListener('mouseleave', () => {
+
+      hoverPaused = false;
+      scheduleAutoplay();
+
+    });
+
+
+    carousel.addEventListener('focusin', () => {
+
+      focusPaused = true;
+      stopAutoplay();
+
+    });
+
 
     carousel.addEventListener('focusout', event => {
-      if (!carousel.contains(event.relatedTarget)) startAutoplay();
+
+      if (!carousel.contains(event.relatedTarget)) {
+
+        focusPaused = false;
+        scheduleAutoplay();
+
+      }
+
     });
+
 
     document.addEventListener('visibilitychange', () => {
-      if (document.hidden) stopAutoplay();
-      else startAutoplay();
+
+      if (document.hidden) {
+
+        stopAutoplay();
+
+      } else {
+
+        scheduleAutoplay();
+
+      }
+
     });
 
+
+    // ==========================================
+    // 10. MOBILE SWIPE
+    // ==========================================
+
+    let startX = 0;
+
+    carousel.addEventListener('touchstart', event => {
+
+      startX = event.changedTouches[0].screenX;
+
+    }, { passive: true });
+
+
+    carousel.addEventListener('touchend', event => {
+
+      const endX = event.changedTouches[0].screenX;
+      const difference = endX - startX;
+
+      if (Math.abs(difference) > 55) {
+
+        if (difference < 0) {
+
+          nextSlide();
+
+        } else {
+
+          previousSlide();
+
+        }
+
+      }
+
+    }, { passive: true });
+
+
+    // Keyboard navigation
+
     carousel.addEventListener('keydown', event => {
+
       if (event.key === 'ArrowRight') {
         nextSlide();
-        restartAutoplay();
       }
 
       if (event.key === 'ArrowLeft') {
         previousSlide();
-        restartAutoplay();
       }
+
     });
 
-    // Touch and mouse drag support
-    let pointerStartX = null;
 
-    carousel.addEventListener('pointerdown', event => {
-      pointerStartX = event.clientX;
-    });
+    // ==========================================
+    // 11. IMAGE LIGHTBOX
+    // ==========================================
 
-    carousel.addEventListener('pointerup', event => {
-      if (pointerStartX === null) return;
-
-      const delta = event.clientX - pointerStartX;
-      pointerStartX = null;
-
-      if (Math.abs(delta) > 55) {
-        if (delta < 0) nextSlide();
-        else previousSlide();
-
-        restartAutoplay();
-      }
-    });
-
-    carousel.addEventListener('pointercancel', () => {
-      pointerStartX = null;
-    });
-    // ------------------------------------------------------------
-    // IMAGE LIGHTBOX
-    // ------------------------------------------------------------
     const lightbox = document.getElementById('lightbox');
+
     const lightboxImage = document.getElementById('lightboxImage');
+
     const lightboxCaption = document.getElementById('lightboxCaption');
 
-    function openLightbox(index) {
-      const photo = galleryPhotos[index];
 
-      lightboxImage.src = photo.src;
-      lightboxImage.alt = photo.alt;
-      lightboxCaption.textContent = `${photo.title} — ${photo.caption}`;
+    function openLightbox(index) {
+
+      const media = galleryMedia[index];
+
+      if (media.type !== 'image') return;
+
+      lightboxImage.src = media.src;
+      lightboxImage.alt = media.alt;
+
+      lightboxCaption.textContent =
+        `${media.title} — ${media.caption}`;
 
       lightbox.classList.remove('hidden');
       lightbox.classList.add('flex');
 
       stopAutoplay();
+
     }
+
 
     function closeLightbox() {
+
       lightbox.classList.add('hidden');
       lightbox.classList.remove('flex');
+
       lightboxImage.src = '';
 
-      startAutoplay();
+      scheduleAutoplay();
+
     }
 
-    document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+
+    document.getElementById('closeLightbox').addEventListener(
+      'click',
+      closeLightbox
+    );
+
 
     lightbox.addEventListener('click', event => {
-      if (event.target === lightbox) closeLightbox();
+
+      if (event.target === lightbox) {
+        closeLightbox();
+      }
+
     });
 
-    // ------------------------------------------------------------
-    // PROJECT MODALS
-    // ------------------------------------------------------------
-    function stageList(items) {
-      return items.map(([title, description], index) => `
-        <div class="stage pl-5 pb-5 relative">
-          <span class="stage-dot absolute -left-[7px] top-0 w-3 h-3 rounded-full"></span>
-          <p class="font-semibold text-sm">${index + 1}. ${title}</p>
-          <p class="text-xs text-[var(--text-dim)] mt-1 leading-relaxed">${description}</p>
-        </div>
-      `).join('');
-    }
 
-    const modals = {
-      aboutMe: `
-        <p class="mono text-xs text-[var(--cyan)] mb-1">Hello, I am</p>
-        <h3 class="text-2xl font-bold mb-6">Mehul Rathore</h3>
+    // ==========================================
+    // 12. PROJECT FILTERS
+    // ==========================================
 
-        <div class="flex flex-col md:flex-row gap-6 items-center md:items-start">
-          <div class="w-36 h-36 md:w-44 md:h-44 shrink-0 rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--surface)] relative">
-            <img src="images/mehul.jpg"
-                 alt="Mehul Rathore"
-                 class="w-full h-full object-cover"
-                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+    const filterButtons = document.querySelectorAll('.filter-btn');
 
-            <div class="w-full h-full hidden items-center justify-center text-[var(--text-dim)]">
-              <i data-lucide="user" class="w-12 h-12"></i>
-            </div>
-          </div>
+    filterButtons.forEach(button => {
 
-          <div class="space-y-4 text-sm text-[var(--text-dim)] leading-relaxed">
-            <p>I am a robotics engineer from IIT Madras, interested in connecting embedded sensing, machine-learning perception and robotic motion.</p>
-            <p>I enjoy working across the engineering stack — from firmware and sensor integration to vision models, mathematical control and mechanical prototyping.</p>
-            <p>I am always looking to understand systems more deeply and turn ideas into working prototypes.</p>
-          </div>
-        </div>`,
+      button.addEventListener('click', () => {
 
-      rul: `
-        <p class="mono text-xs text-[var(--cyan)] mb-1">Methodology &amp; Pipeline</p>
-        <h3 class="text-xl font-bold mb-5">Battery RUL Prediction — VAE–LSTM</h3>
+        filterButtons.forEach(btn => {
+          btn.classList.remove('active');
+        });
 
-        ${stageList([
-          ['Data Preprocessing','Clean and align NASA lithium-ion cycling data; handle missing cycles and sensor noise.'],
-          ['Feature Engineering','Derive capacity-fade and voltage/current-curve features per cycle.'],
-          ['Feature Scaling','Normalize features to provide a consistent input range.'],
-          ['Latent Health Representation','A VAE encoder learns a compact latent health representation.'],
-          ['Temporal Sequence Modelling','An LSTM consumes a 20-cycle sliding window of latent vectors.'],
-          ['RUL Prediction','The learned degradation trajectory is used to estimate remaining useful life.']
-        ])}`,
+        button.classList.add('active');
 
-      paint: `
-        <p class="mono text-xs text-[var(--cyan)] mb-1">Architecture &amp; Results</p>
-        <h3 class="text-xl font-bold mb-5">Paint Defect Detection — ResNet18</h3>
+        const filter = button.dataset.filter;
 
-        <div class="grid grid-cols-2 gap-3 mb-6">
-          <div class="rounded-md border border-[var(--border)] p-4">
-            <p class="text-2xl font-bold mono" style="color:var(--emerald)">91%</p>
-            <p class="text-xs text-[var(--text-dim)] mt-1">Validation accuracy</p>
-          </div>
-          <div class="rounded-md border border-[var(--border)] p-4">
-            <p class="text-2xl font-bold mono" style="color:var(--emerald)">0.85</p>
-            <p class="text-xs text-[var(--text-dim)] mt-1">F1-score</p>
-          </div>
-        </div>
+        document.querySelectorAll('#projectGrid article').forEach(card => {
 
-        ${stageList([
-          ['Camera Capture','Acquire images from the inspection camera.'],
-          ['Preprocessing','Crop and normalize the relevant inspection region.'],
-          ['Inference','Run the fine-tuned ResNet18 model to classify surface defects.'],
-          ['Decision Output','Return the classification and associated confidence to the application.'],
-          ['Robotic Workflow','Use the result as an input to a broader inspection or rework workflow.']
-        ])}`,
+          const category = card.dataset.cat;
 
-      robotics: `
-        <p class="mono text-xs text-[var(--cyan)] mb-1">Mathematical Pipeline</p>
-        <h3 class="text-xl font-bold mb-5">Custom C++ Manipulator Kinematics</h3>
+          const hide =
+            filter !== 'all' && category !== filter;
 
-        ${stageList([
-          ['Mathematical Modelling','Define D-H parameters and joint configurations.'],
-          ['Forward Kinematics','Implement transformation matrices in C++ to compute end-effector pose.'],
-          ['Jacobian Computation','Calculate the geometric Jacobian for velocity mapping.'],
-          ['Inverse Kinematics','Use numerical methods to resolve joint angles for a target pose.'],
-          ['Singularity Handling','Use damped least-squares methods to improve behaviour near singularities.']
-        ])}`,
+          card.classList.toggle('proj-hidden', hide);
 
-      lidar: `
-        <p class="mono text-xs text-[var(--cyan)] mb-1">Build &amp; Calibration</p>
-        <h3 class="text-xl font-bold mb-4">EchoSweep — DIY LiDAR Perception System</h3>
+        });
 
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-5">
-          <img src="images/lidar-setup.jpg" alt="LiDAR setup"
-               class="w-full h-24 object-cover rounded-md border border-[var(--border)]"
-               onerror="this.style.display='none'">
+      });
 
-          <img src="images/lidar-cad.jpg" alt="LiDAR CAD"
-               class="w-full h-24 object-cover rounded-md border border-[var(--border)]"
-               onerror="this.style.display='none'">
+    });
 
-          <img src="images/lidar-pointcloud.jpg" alt="Point cloud"
-               class="w-full h-24 object-cover rounded-md border border-[var(--border)]"
-               onerror="this.style.display='none'">
 
-          <img src="images/lidar-wiring.jpg" alt="LiDAR wiring"
-               class="w-full h-24 object-cover rounded-md border border-[var(--border)]"
-               onerror="this.style.display='none'">
-        </div>
+    // ==========================================
+    // 13. SKILLS DATA
+    // ==========================================
 
-        ${stageList([
-          ['Mechanical Sweep','A servo-driven mechanism changes the sensor direction to sample the surrounding environment.'],
-          ['Firmware','Arduino Nano firmware coordinates servo motion, ToF reads and serial data output.'],
-          ['Calibration','Measure known distances and apply an offset correction to reduce systematic ranging error.'],
-          ['Coordinate Conversion','Convert angle-distance measurements into Cartesian point coordinates.'],
-          ['Point Cloud Output','Assemble the calibrated points into a scan for visualisation and mapping experiments.']
-        ])}`,
+    const skillsData = {
 
-      mechanism: `
-        <p class="mono text-xs text-[var(--cyan)] mb-1">Design Notes</p>
-        <h3 class="text-xl font-bold mb-5">3D Light Socket / Electro-Mechanical Assembly</h3>
+      robotics: [
+        {
+          name: 'C++ Kinematics',
+          icon: 'bot',
+          description: 'Forward and inverse kinematics, Jacobian matrices and robotic motion computation.'
+        },
+        {
+          name: 'ROS 2',
+          icon: 'network',
+          description: 'ROS 2 nodes, topics, sensor integration and robot communication.'
+        },
+        {
+          name: 'Linear Algebra',
+          icon: 'git-fork',
+          description: 'Transformation matrices, rotations and numerical solvers.'
+        },
+        {
+          name: 'D-H Parameters',
+          icon: 'route',
+          description: 'Manipulator modelling through Denavit-Hartenberg conventions.'
+        }
+      ],
 
-        ${stageList([
-          ['Structural Integrity','Consider load paths and wall-thickness constraints across the assembly.'],
-          ['Contact Tolerances','Account for mating-surface tolerances and repeatable electrical contact.'],
-          ['Motion Constraints','Define the functional range of motion and mechanical clearances.'],
-          ['Design for Manufacturing','Adjust geometry for additive-manufacturing feasibility and print orientation.']
-        ])}`
+      programming: [
+        {
+          name: 'C / C++',
+          icon: 'code',
+          description: 'Embedded firmware, algorithms and performance-oriented programming.'
+        },
+        {
+          name: 'Python',
+          icon: 'terminal',
+          description: 'Data science, deep learning, computer vision and automation.'
+        },
+        {
+          name: 'SQL',
+          icon: 'database',
+          description: 'Data retrieval, manipulation and database workflows.'
+        },
+        {
+          name: 'JavaScript',
+          icon: 'code-2',
+          description: 'Web interfaces, application logic and full-stack development.'
+        }
+      ],
+
+      ai: [
+        {
+          name: 'PyTorch',
+          icon: 'brain-circuit',
+          description: 'Deep-learning model development, transfer learning and training.'
+        },
+        {
+          name: 'ResNet18 / CNN',
+          icon: 'scan-eye',
+          description: 'Visual feature extraction and image-based classification.'
+        },
+        {
+          name: 'LSTM / VAE',
+          icon: 'activity',
+          description: 'Sequential modelling and latent representation learning.'
+        },
+        {
+          name: 'OpenCV',
+          icon: 'camera',
+          description: 'Image processing, preprocessing and visual inspection.'
+        },
+        {
+          name: 'XGBoost',
+          icon: 'chart-no-axes-combined',
+          description: 'Gradient-boosted tree models and structured-data classification.'
+        }
+      ],
+
+      hardware: [
+        {
+          name: 'Arduino',
+          icon: 'cpu',
+          description: 'Microcontroller programming and sensor integration.'
+        },
+        {
+          name: 'VL53L0X',
+          icon: 'radar',
+          description: 'Time-of-Flight distance sensing and ranging.'
+        },
+        {
+          name: 'Servo Motors',
+          icon: 'refresh-cw',
+          description: 'Position control and scanning mechanisms.'
+        },
+        {
+          name: 'I2C / UART',
+          icon: 'cable',
+          description: 'Communication protocols for embedded sensor systems.'
+        }
+      ],
+
+      design: [
+        {
+          name: 'SolidWorks',
+          icon: 'box',
+          description: 'Parametric part modelling, assemblies and mechanical design.'
+        },
+        {
+          name: 'CAD Modelling',
+          icon: 'layers',
+          description: 'Mechanical geometry, design constraints and component layouts.'
+        },
+        {
+          name: 'Prototyping',
+          icon: 'wrench',
+          description: 'Rapid prototyping and physical validation of mechanical systems.'
+        }
+      ]
+
     };
 
-    function openModal(key) {
-      if (!modals[key]) return;
 
-      document.getElementById('modalContent').innerHTML = modals[key];
+    // ==========================================
+    // 14. RENDER SKILLS
+    // ==========================================
 
-      const backdrop = document.getElementById('modalBackdrop');
-      backdrop.classList.remove('hidden');
-      backdrop.classList.add('flex');
+    function renderSkills(category) {
+
+      const container = document.getElementById('skillsGrid');
+
+      container.innerHTML = skillsData[category].map(skill => {
+
+        return `
+          <div class="card rounded-xl p-5">
+
+            <div class="flex items-center gap-3 mb-4">
+
+              <div class="w-10 h-10 rounded-lg flex items-center justify-center border border-[var(--border)]">
+                <i data-lucide="${skill.icon}" class="text-[var(--pink)]"></i>
+              </div>
+
+              <h3 class="font-bold text-sm">
+                ${skill.name}
+              </h3>
+
+            </div>
+
+            <p class="text-xs text-[var(--dim)] leading-relaxed">
+              ${skill.description}
+            </p>
+
+          </div>
+        `;
+
+      }).join('');
 
       lucide.createIcons();
+
     }
 
-    function closeModal() {
-      const backdrop = document.getElementById('modalBackdrop');
 
-      backdrop.classList.add('hidden');
-      backdrop.classList.remove('flex');
+    document.querySelectorAll('.skill-btn').forEach(button => {
 
-      document.getElementById('modalContent').innerHTML = '';
-    }
+      button.addEventListener('click', () => {
 
-    document.getElementById('modalBackdrop').addEventListener('click', event => {
-      if (event.target.id === 'modalBackdrop') closeModal();
+        document.querySelectorAll('.skill-btn').forEach(btn => {
+          btn.classList.remove('active');
+        });
+
+        button.classList.add('active');
+
+        renderSkills(button.dataset.skill);
+
+      });
+
     });
 
+
+    // ==========================================
+    // 15. PROJECT DETAIL MODALS
+    // ==========================================
+
+    const projectDetails = {
+
+      lidar: `
+        <p class="section-label">PROJECT DETAILS</p>
+
+        <h2 class="text-2xl font-bold mb-5">
+          EchoSweep — DIY LiDAR Perception System
+        </h2>
+
+        <p class="text-sm text-[var(--dim)] leading-relaxed mb-5">
+          Built a low-cost 2D LiDAR scanning prototype using an Arduino Nano,
+          VL53L0X Time-of-Flight sensor and servo motor.
+        </p>
+
+        <div class="space-y-4 text-sm">
+
+          <div>
+            <h3 class="font-bold">Hardware & Firmware</h3>
+            <p class="text-[var(--dim)] text-xs mt-2">
+              Developed embedded C++ firmware for servo control,
+              synchronized ToF data acquisition and serial communication.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="font-bold">Point Cloud Generation</h3>
+            <p class="text-[var(--dim)] text-xs mt-2">
+              Developed a polar-to-Cartesian transformation pipeline
+              to convert angle-distance measurements into 2D point clouds.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="font-bold">Sensor Calibration</h3>
+            <p class="text-[var(--dim)] text-xs mt-2">
+              Evaluated sensor measurements across known distances
+              and applied offset-based calibration.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-2 mt-4">
+            <span class="tag">Arduino Nano</span>
+            <span class="tag">VL53L0X</span>
+            <span class="tag">C++</span>
+            <span class="tag">SolidWorks</span>
+          </div>
+
+        </div>
+      `,
+
+      paint: `
+        <p class="section-label">PROJECT DETAILS</p>
+
+        <h2 class="text-2xl font-bold mb-5">
+          Automatic Paint Defect Detection
+        </h2>
+
+        <div class="grid grid-cols-2 gap-3 mb-6">
+
+          <div class="border border-[var(--border)] rounded-lg p-4">
+            <p class="text-2xl font-bold text-[var(--pink)]">91%</p>
+            <p class="text-xs text-[var(--dim)]">Validation accuracy</p>
+          </div>
+
+          <div class="border border-[var(--border)] rounded-lg p-4">
+            <p class="text-2xl font-bold text-[var(--pink)]">0.85</p>
+            <p class="text-xs text-[var(--dim)]">F1-score</p>
+          </div>
+
+        </div>
+
+        <div class="space-y-4 text-sm">
+
+          <div>
+            <h3 class="font-bold">Model Development</h3>
+            <p class="text-xs text-[var(--dim)] mt-2">
+              Fine-tuned a ResNet18 convolutional neural network
+              for automated paint-defect classification.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="font-bold">Image Processing</h3>
+            <p class="text-xs text-[var(--dim)] mt-2">
+              Developed image preprocessing workflows using OpenCV
+              and PyTorch.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="font-bold">Robotic Integration</h3>
+            <p class="text-xs text-[var(--dim)] mt-2">
+              Explored integration of computer-vision inference
+              into a ROS 2 robotic inspection pipeline.
+            </p>
+          </div>
+
+        </div>
+      `,
+
+      robotics: `
+        <p class="section-label">PROJECT DETAILS</p>
+
+        <h2 class="text-2xl font-bold mb-5">
+          C++ Manipulator Kinematics & Jacobians
+        </h2>
+
+        <div class="space-y-4">
+
+          <div>
+            <h3 class="font-bold text-sm">Forward Kinematics</h3>
+            <p class="text-xs text-[var(--dim)] mt-2">
+              Transformation matrices and end-effector pose computation.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="font-bold text-sm">Jacobian Computation</h3>
+            <p class="text-xs text-[var(--dim)] mt-2">
+              Velocity mapping between joint space and Cartesian space.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="font-bold text-sm">Inverse Kinematics</h3>
+            <p class="text-xs text-[var(--dim)] mt-2">
+              Numerical inverse-kinematics methods for manipulator positioning.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <span class="tag">C++</span>
+            <span class="tag">Eigen</span>
+            <span class="tag">Linear Algebra</span>
+            <span class="tag">Jacobians</span>
+          </div>
+
+        </div>
+      `,
+
+      mechanism: `
+        <p class="section-label">PROJECT DETAILS</p>
+
+        <h2 class="text-2xl font-bold mb-5">
+          Mechanical Design & Light Socket Assembly
+        </h2>
+
+        <p class="text-sm text-[var(--dim)] leading-relaxed">
+          Mechanical design and prototyping work involving component
+          geometry, assembly constraints, material considerations,
+          manufacturing feasibility and functional clearances.
+        </p>
+
+        <div class="flex flex-wrap gap-2 mt-5">
+          <span class="tag">SolidWorks</span>
+          <span class="tag">CAD</span>
+          <span class="tag">DFM</span>
+          <span class="tag">Prototyping</span>
+        </div>
+      `,
+
+      battery: `
+        <p class="section-label">PROJECT DETAILS</p>
+
+        <h2 class="text-2xl font-bold mb-5">
+          Battery Remaining Useful Life Prediction
+        </h2>
+
+        <div class="space-y-4">
+
+          <div>
+            <h3 class="font-bold text-sm">Dataset</h3>
+            <p class="text-xs text-[var(--dim)] mt-2">
+              NASA lithium-ion battery cycling data for degradation modelling.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="font-bold text-sm">Variational Autoencoder</h3>
+            <p class="text-xs text-[var(--dim)] mt-2">
+              Learns a compact latent representation of battery health features.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="font-bold text-sm">LSTM</h3>
+            <p class="text-xs text-[var(--dim)] mt-2">
+              Uses sequential latent representations to model temporal
+              battery degradation and estimate remaining useful life.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <span class="tag">Python</span>
+            <span class="tag">Keras</span>
+            <span class="tag">VAE</span>
+            <span class="tag">LSTM</span>
+          </div>
+
+        </div>
+      `
+
+    };
+
+
+    function openModal(project) {
+
+      const content = projectDetails[project];
+
+      if (!content) return;
+
+      document.getElementById('projectModalContent').innerHTML = content;
+
+      const modal = document.getElementById('projectModal');
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      lucide.createIcons();
+
+    }
+
+
+    function closeModal() {
+
+      const modal = document.getElementById('projectModal');
+
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+
+    }
+
+
+    document.getElementById('closeProjectModal').addEventListener(
+      'click',
+      closeModal
+    );
+
+
+    document.getElementById('projectModal').addEventListener(
+      'click',
+      event => {
+
+        if (event.target.id === 'projectModal') {
+          closeModal();
+        }
+
+      }
+    );
+
+
+    // ==========================================
+    // 16. ESCAPE KEY
+    // ==========================================
+
     document.addEventListener('keydown', event => {
+
       if (event.key === 'Escape') {
+
         closeModal();
 
         if (!lightbox.classList.contains('hidden')) {
           closeLightbox();
         }
+
       }
+
     });
 
-    // ------------------------------------------------------------
-    // CONTACT FORM — add your Web3Forms access key below to enable it.
-    // Get a key at https://web3forms.com/
-    // ------------------------------------------------------------
-    document.getElementById('contactForm').addEventListener('submit', async event => {
-      event.preventDefault();
 
-      const form = event.currentTarget;
-      const submitBtn = document.getElementById('submitBtn');
+    // ==========================================
+    // 17. CONTACT FORM
+    // ==========================================
 
-      const accessKey = 'YOUR_ACCESS_KEY_HERE';
+    document.getElementById('contactForm').addEventListener(
+      'submit',
+      async event => {
 
-      if (accessKey === 'YOUR_ACCESS_KEY_HERE') {
-        alert('Add your Web3Forms access key in index.html first, or email directly using the email icon.');
-        return;
-      }
+        event.preventDefault();
 
-      const formData = new FormData(form);
-      formData.append('access_key', accessKey);
+        const accessKey = 'YOUR_WEB3FORMS_ACCESS_KEY';
 
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'Sending...';
+        if (accessKey === 'YOUR_WEB3FORMS_ACCESS_KEY') {
 
-      try {
-        const response = await fetch('https://api.web3forms.com/submit', {
-          method: 'POST',
-          body: formData
-        });
+          alert(
+            'Add your Web3Forms access key first. Alternatively, contact me through the email icon.'
+          );
 
-        const result = await response.json();
+          return;
 
-        if (response.ok && result.success) {
-          const toast = document.getElementById('toast');
-
-          document.getElementById('toastText').textContent =
-            'Message sent — thanks for reaching out';
-
-          toast.classList.add('show');
-          form.reset();
-
-          setTimeout(() => toast.classList.remove('show'), 3200);
-        } else {
-          alert(result.message || 'Form submission failed. Please try emailing directly.');
         }
-      } catch (error) {
-        alert('Connection error. Please email directly.');
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'Send Message';
-      }
-    });
 
-    // INITIAL SETUP
+        const form = event.currentTarget;
+        const formData = new FormData(form);
+
+        formData.append('access_key', accessKey);
+
+        try {
+
+          const response = await fetch(
+            'https://api.web3forms.com/submit',
+            {
+              method: 'POST',
+              body: formData
+            }
+          );
+
+          const result = await response.json();
+
+          if (response.ok && result.success) {
+
+            alert('Message sent successfully!');
+            form.reset();
+
+          } else {
+
+            alert(result.message || 'Message could not be sent.');
+
+          }
+
+        } catch (error) {
+
+          alert('Network error. Please try emailing directly.');
+
+        }
+
+      }
+    );
+
+
+    // ==========================================
+    // 18. INITIALIZE WEBSITE
+    // ==========================================
+
     buildCarousel();
+
     renderSkills('robotics');
+
+    updatePauseButton();
+
     lucide.createIcons();
+
   </script>
+
 </body>
 </html>
